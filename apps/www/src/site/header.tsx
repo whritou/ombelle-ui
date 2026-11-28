@@ -43,7 +43,8 @@ export function SiteHeader() {
         <div className="hidden md:block">
         <NavigationMenu aria-label="Primary" className="site-header-menu">
           <NavigationMenuList>
-            <NavigationMenuItem><NavigationMenuLink href="/#get-started" variant="trigger">Get started</NavigationMenuLink></NavigationMenuItem>
+            {/* Hidden from 768 to 1023 px, where the one-line navigation has no room for it; the logo leads home. */}
+            <NavigationMenuItem className="md:max-lg:hidden"><NavigationMenuLink href="/#get-started" variant="trigger">Get started</NavigationMenuLink></NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuTrigger data-current={current('/docs') ? '' : undefined}>Docs</NavigationMenuTrigger>
               <NavigationMenuContent>

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { publishedInstaller } from '../../apps/www/src/snapshots/install-command.js'
 
 // The blocks gallery and one block page (docs/internal/superpowers/specs/2026-11-25-blocks-design.md, "Website").
 // Run pnpm build:packages and pnpm generate:preview first.
@@ -94,15 +95,16 @@ test.describe('a block page', () => {
   })
 
   test('shows the install command for the published CLI, and Copy copies it', async ({ page }) => {
+    const loginCommand = `npx ${publishedInstaller.packageName}@${publishedInstaller.version} add login-01`
     await stubClipboard(page)
     await page.goto(`${site}/blocks/login-01`)
     const tabs = page.getByRole('tablist', { name: 'Package manager' })
     await expect(async () => {
       await tabs.getByRole('tab', { name: 'npm', exact: true }).click()
-      await expect(page.getByRole('tabpanel', { name: 'npm', exact: true })).toHaveText('npx @ombelle-ui/cli@1.1.0 add login-01', { timeout: 1000 })
+      await expect(page.getByRole('tabpanel', { name: 'npm', exact: true })).toHaveText(loginCommand, { timeout: 1000 })
     }).toPass()
     await page.getByRole('button', { name: 'Copy command' }).click()
-    await expect.poll(() => copied(page)).toEqual(['npx @ombelle-ui/cli@1.1.0 add login-01'])
+    await expect.poll(() => copied(page)).toEqual([loginCommand])
     const installs = page.getByRole('list', { name: 'Components it installs' })
     await expect(installs.getByRole('link', { name: 'Password Field' })).toHaveAttribute('href', '/components/password-field')
     await expect(page.getByRole('list', { name: 'Example only' })).toContainText('sign-in submit')
