@@ -9,6 +9,8 @@ import { CodeBlock, CodeBlockCommand } from '../../../generated/ui/components/ui
 import { ComponentPlayground } from '../../../site/components/playground'
 import { publishedInstaller } from '../../../snapshots/install-command'
 import { familyList } from '../../../site/families'
+import { JsonLd } from '../../../site/json-ld'
+import { breadcrumbs, pageMetadata } from '../../../site/seo'
 
 export const dynamicParams = false
 
@@ -18,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const doc = componentDoc((await params).id)
-  return doc ? { title: `${doc.name} · Ombelle UI`, description: doc.description } : {}
+  return doc ? pageMetadata({ title: doc.name, description: doc.description, path: `/components/${doc.id}`, ownImage: true }) : {}
 }
 
 const release = `${publishedInstaller.packageName}@${publishedInstaller.version}`
@@ -40,6 +42,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ id: 
   return (
     <div className="grid gap-10 py-10 xl:grid-cols-[minmax(0,1fr)_11rem]">
       <div className="min-w-0">
+        <JsonLd data={breadcrumbs([{ name: 'Components', path: '/components' }, { name: doc.name, path: `/components/${doc.id}` }])} />
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Components</p>
         <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
           <div>

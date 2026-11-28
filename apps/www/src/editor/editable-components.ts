@@ -15,3 +15,8 @@ export const editableComponents: readonly { id: ComponentId; label: string; href
   ...component,
   href: `${componentEditorLink.href}/${component.id}`,
 })).sort((a, b) => a.label.localeCompare(b.label, 'en'))
+
+/** The search description of one component's editor page. */
+export function componentEditorDescription(label: string): string {
+  return `Customize the Ombelle ${label} in the browser: adjust its style, preview every state in light and dark, then install it as a scoped recipe with one command.`
+}

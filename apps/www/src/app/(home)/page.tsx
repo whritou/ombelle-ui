@@ -4,15 +4,16 @@ import { paletteSchemes } from '../../preset-editor/schemes'
 import { componentDocs } from '../../site/components/catalog'
 import { familyList, siteStableFamilies } from '../../site/families'
 import { Landing } from '../../site/home/landing'
+import { JsonLd } from '../../site/json-ld'
+import { pageMetadata, siteName, siteStructuredData, siteTagline } from '../../site/seo'
 import type { LandingData } from '../../site/home/landing-state'
 import type { LandingPalette } from '../../site/home/landing-theme'
 import { catalog09Components, managerRunner, publishedInstaller } from '../../snapshots/install-command'
 
-export const metadata = {
-  title: 'Ombelle UI — Your components. Your style.',
-  description:
-    `Editable React components on shadcn, Radix UI or Base UI for Vite and Next.js with Tailwind v4, in ${familyList()} styles with persistent project presets. WAI-ARIA patterns, checked by automated axe and keyboard tests.`,
-}
+const description =
+  `Editable React components on shadcn, Radix UI or Base UI for Vite and Next.js with Tailwind v4, in ${familyList()} styles with persistent project presets. WAI-ARIA patterns, checked by automated axe and keyboard tests.`
+
+export const metadata = pageMetadata({ title: `${siteName} — ${siteTagline}`, description, path: '/', absoluteTitle: true })
 
 /** The colours the landing page reads from a palette, in the order LandingPalette documents. */
 const paletteKeys = ['background', 'foreground', 'card', 'primary', 'primaryForeground', 'secondary', 'secondaryForeground', 'muted', 'mutedForeground', 'border'] as const
@@ -43,5 +44,8 @@ const data: LandingData = {
 }
 
 export default function HomePage() {
-  return <Landing data={data} />
+  return <>
+    <JsonLd data={siteStructuredData(description)} />
+    <Landing data={data} />
+  </>
 }

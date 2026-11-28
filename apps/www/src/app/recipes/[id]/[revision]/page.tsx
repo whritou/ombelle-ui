@@ -38,9 +38,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id, revision } = await params
   try {
     const snapshot = await readSnapshot(id, revision)
-    return { title: `Published ${componentDoc(snapshot.recipe.component)?.name ?? 'Button'} recipe · Ombelle UI`, robots }
+    return { title: `Published ${componentDoc(snapshot.recipe.component)?.name ?? 'Button'} recipe`, robots }
   } catch (error) {
-    return { title: `${unavailableTitle(error)} · Ombelle UI`, robots }
+    return { title: unavailableTitle(error), robots }
   }
 }
 

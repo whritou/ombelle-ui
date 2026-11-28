@@ -1,10 +1,12 @@
 import { DocPage } from '../../site/doc-page'
 import { repository } from '../../site/links'
+import { pageMetadata } from '../../site/seo'
 
-export const metadata = {
-  title: 'Privacy and data retention · Ombelle',
+export const metadata = pageMetadata({
+  title: 'Privacy and data retention',
   description: 'What the Ombelle publication service stores and for how long.',
-}
+  path: '/privacy',
+})
 
 export default function PrivacyPage() {
   return (

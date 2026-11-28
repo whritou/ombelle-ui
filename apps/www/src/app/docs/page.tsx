@@ -2,9 +2,14 @@ import { styleFamilies } from '@ombelle/contracts'
 import { documentationGuides } from '../../site/docs/navigation'
 import { componentDocs } from '../../site/components/catalog'
 import { publishedInstaller } from '../../snapshots/install-command'
+import { pageMetadata } from '../../site/seo'
 import { Prose } from '../../generated/ui/components/ui/prose'
 
-export const metadata = { title: 'Documentation · Ombelle UI', description: 'Step-by-step guides to installing Ombelle, creating presets, customizing components, and sharing recipes.' }
+export const metadata = pageMetadata({
+  path: '/docs',
+  title: 'Documentation',
+  description: 'Step-by-step guides to installing Ombelle, creating presets, customizing components, and sharing recipes.',
+})
 
 export default function DocumentationPage() {
   return <>

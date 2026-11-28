@@ -1,11 +1,13 @@
 import { DocPage } from '../../site/doc-page'
 import { repository } from '../../site/links'
+import { pageMetadata } from '../../site/seo'
 import { installerRunner, publishedInstaller } from '../../snapshots/install-command'
 
-export const metadata = {
-  title: 'Support and security · Ombelle',
+export const metadata = pageMetadata({
+  title: 'Support and security',
   description: 'How to get help with Ombelle and report security issues.',
-}
+  path: '/security',
+})
 
 export default function SecurityPage() {
   return (

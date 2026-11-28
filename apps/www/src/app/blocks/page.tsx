@@ -1,10 +1,12 @@
 import { BlockGallery } from '../../site/blocks/block-gallery'
+import { pageMetadata } from '../../site/seo'
 import { blockDocs, blockGlassAvailable } from '../../site/blocks/catalog'
 
-export const metadata = {
-  title: 'Blocks · Ombelle UI',
+export const metadata = pageMetadata({
+  path: '/blocks',
+  title: 'Blocks',
   description: 'Composed sections built from Ombelle components: sign in, account settings, pricing and a dashboard overview, in every style family.',
-}
+})
 
 export default function BlocksPage() {
   const blocks = blockDocs.map(doc => ({ id: doc.id, title: doc.title, description: doc.description, components: doc.components, glass: blockGlassAvailable(doc) }))
