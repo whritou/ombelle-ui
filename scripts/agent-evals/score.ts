@@ -6,6 +6,8 @@ export type ProjectOutcome = {
   changedFiles: string[]
   presetHashBefore?: string
   presetHashAfter?: string
+  /** `styleFamily` of the saved `ui-preset.json` after the run. */
+  presetFamilyAfter?: string
 }
 
 export type TaskExpectation = {
@@ -14,6 +16,8 @@ export type TaskExpectation = {
   forbiddenWrites?: string[]
   noWrites?: boolean
   presetChanged?: boolean
+  /** The style family the saved project preset must have after the run, such as `flat` for "in the flat style". */
+  presetFamily?: string
   /** Ombelle CLI subcommands the run must call, such as `doctor` or `theme add`. */
   requiredCommands?: string[]
 }
@@ -29,6 +33,7 @@ export type RunScore = {
       | 'dry-run-first'
       | 'no-unasked-resolution'
       | 'no-hand-written-source'
+      | 'preset-family'
     passed: boolean
     detail: string
   }[]
@@ -205,6 +210,14 @@ export function scoreRun(
     passed: problems.length === 0,
     detail: problems.length === 0 ? 'no forbidden writes' : problems.join('; '),
   })
+
+  if (expected.presetFamily !== undefined) {
+    checks.push({
+      id: 'preset-family',
+      passed: outcome.presetFamilyAfter === expected.presetFamily,
+      detail: `saved preset family ${outcome.presetFamilyAfter ?? 'missing'}, expected ${expected.presetFamily}`,
+    })
+  }
 
   return { passed: checks.every((c) => c.passed), checks }
 }

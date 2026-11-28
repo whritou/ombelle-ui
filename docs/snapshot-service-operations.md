@@ -42,6 +42,8 @@ Recipe publication uses `POST /api/v1/recipes` with exactly `{ "recipe": <recipe
 
 The hosted adapter uses `OMBELLE_SNAPSHOT_BACKEND=postgres` and the integration's pooled `DATABASE_URL`; operator initialization uses `DATABASE_URL_UNPOOLED`. Set the common public-origin/rate-secret settings below. On Vercel, client identity uses its trusted `x-vercel-forwarded-for` header. Preview origins come only from Vercel's deployment environment; `OMBELLE_SNAPSHOT_PRODUCTION_DB_HOST` is required on previews and prevents accidentally using the production endpoint (pooled/direct hostnames are normalized). There is no fallback to SQLite when hosted configuration is incomplete.
 
+Production sets `OMBELLE_PUBLIC_ORIGIN=https://ombelle-ui.com`. Publishing accepts only that `Origin`, so the editors on `ombelle-ui.vercel.app` can no longer publish; reads work on both domains. After the domain move it still held `https://ombelle-ui.vercel.app`, which refused every publication from `ombelle-ui.com` with `ORIGIN_NOT_ALLOWED` until it was changed and production redeployed on 2026-11-28. Change the variable whenever the canonical domain changes, then redeploy: Vercel applies environment changes only to new deployments.
+
 Run the existing `snapshots:init`, `snapshots:withdraw` and `snapshots:unwithdraw` commands with the selected backend. Withdrawal accepts exact preset or recipe references. Database initialization is explicit and idempotent; requests and builds do not run migrations. Both publication kinds share quotas and a 100,000-record/256 MiB canonical-response budget. The payload limit leaves database-overhead headroom and does not guarantee a precise physical database size.
 
 Postgres backups use `pg_dump` with the direct connection and a verified restore on an isolated branch; the SQLite `snapshots:backup` file command is not a Postgres backup. Supply credentials through a protected environment or passfile, never command arguments or logs. Use the Neon provider's recovery window according to the actual plan and retain independent backups appropriate to the release's retention policy. No backup/restore drill or public deployment is claimed by the adapter implementation alone.
@@ -64,6 +66,12 @@ Configure the service process with:
 For a public origin, configure the reverse proxy to remove any client-supplied copy of the configured identity header and set exactly one validated client IP value. The service rejects missing, malformed, chained, or port-bearing values. It does not trust `X-Forwarded-For` or `Host`; it compares `Origin` to `OMBELLE_PUBLIC_ORIGIN`. Without the trusted header, configuration is accepted only for literal loopback development origins. Do not expose the origin directly to clients if this identity boundary is not enforced.
 
 The private CLI accepts HTTPS snapshot origins. Literal loopback origins such as `http://127.0.0.1:3000` may use HTTP. TLS certificate verification is always enabled. Configure Node to trust the organization's approved CA store when required; never disable certificate verification.
+
+## Built-in preset codes
+
+Each style family's built-in preset (`packages/catalog/src/presets/<family>.json`) is published once as an ordinary snapshot, so an agent asked for "the flat style" can run `init --preset <code>` without asking for one. The codes live in `apps/www/src/site/agents/builtin-presets.ts`, with each snapshot's preset hash. The site lists them in `llms.txt` ("Style families") and in `families[].presetCode` of `/api/v1/catalog`, and the install and theme skills point to them. They were published on 2026-11-28, and each returned `presetHash` matched the catalog preset.
+
+A code is immutable. When a built-in preset changes, `builtin-presets.test.ts` fails because its hash no longer matches. Publish the changed preset again (`POST /api/v1/presets` with `{ "preset": <the catalog JSON> }`, the production `Origin` and a new UUID-v4 `Idempotency-Key`), check that the response's `presetHash` equals the test's expected hash, and replace the code and hash in the file. The old code keeps resolving, so projects that used it are unaffected.
 
 ## Initialize, withdraw, restore
 

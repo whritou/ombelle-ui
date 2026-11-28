@@ -13,7 +13,7 @@ Read `cliVersion` from `https://ombelle-ui.com/api/v1/catalog`. If that URL is u
 
 ## Get a preset
 
-Lead with a preset code (`ps_…@1`); a preset JSON file the developer already has is the alternative. If they have neither, ask and point them to `https://ombelle-ui.com/editor/preset`. Never write preset JSON yourself.
+Lead with a preset code (`ps_…@1`); a preset JSON file the developer already has is the alternative. If they only name a style ("switch to papier"), use that family's built-in preset code from "Style families" in `https://ombelle-ui.com/llms.txt` (or `families[].presetCode` in the catalog JSON) and say which one you used. If they have nothing, ask and point them to `https://ombelle-ui.com/editor/preset`. Never write preset JSON yourself.
 
 ## See what is saved
 

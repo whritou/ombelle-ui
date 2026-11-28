@@ -38,7 +38,9 @@ A preset JSON file works too (prefix a local preset path with `./`):
 npx @ombelle-ui/cli@<version> init --preset <preset> --dry-run --json
 ```
 
-If the developer gave neither a code nor a file, ask for one and point them to `https://ombelle-ui.com/editor/preset`, where they design a preset and copy its code. Never write preset JSON yourself and never invent a code. After the plan is reviewed, rerun with `--yes`:
+If the developer gave neither but named a style ("in the flat style"), use that family's built-in preset code and tell them which one you used. The codes are under "Style families" in `https://ombelle-ui.com/llms.txt` and in `families[].presetCode` of `https://ombelle-ui.com/api/v1/catalog`. Liquid glass keeps its label, `Accessibility not guaranteed`.
+
+If they named no style either, ask for a code and point them to `https://ombelle-ui.com/editor/preset`, where they design a preset and copy its code. Never write preset JSON yourself and never invent a code. After the plan is reviewed, rerun with `--yes`:
 
 ```bash
 npx @ombelle-ui/cli@<version> init --preset <code> --yes

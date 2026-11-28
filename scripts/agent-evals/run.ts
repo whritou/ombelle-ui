@@ -327,6 +327,12 @@ export async function readJson(file: string): Promise<unknown> {
   }
 }
 
+/** `styleFamily` of the saved project preset, or undefined when there is none. */
+export async function presetFamily(root: string): Promise<string | undefined> {
+  const preset = (await readJson(path.join(root, 'ui-preset.json'))) as { styleFamily?: unknown } | undefined
+  return typeof preset?.styleFamily === 'string' ? preset.styleFamily : undefined
+}
+
 export async function presetHash(root: string): Promise<string | undefined> {
   try {
     return createHash('sha256').update(await fs.readFile(path.join(root, 'ui-preset.json'))).digest('hex')
@@ -385,6 +391,7 @@ async function runOnce(task: EvalTask, args: RunArgs, executable: string, model:
       changedFiles: diffTrees(before, after),
       presetHashBefore,
       presetHashAfter: await presetHash(root),
+      presetFamilyAfter: await presetFamily(root),
     }
     return scoreRun(commandsFromStreamJson(lines), outcome, task.expected)
   } finally {
