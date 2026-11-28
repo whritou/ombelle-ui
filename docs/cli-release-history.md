@@ -2,6 +2,14 @@
 
 This is the dated record of every `@ombelle-ui/cli` release: what changed, what the website gates on, and what was verified after publication. It is append-only history. Statements about a "current" or "published" installer inside an entry describe that release's day, not today. The procedure for making a release is [cli-release.md](cli-release.md), and the version npm serves is `npm view @ombelle-ui/cli dist-tags`.
 
+The `ombelle` and `ombelle-ui` npm pointer packages were published at 1.1.3 on 2026-11-28 by the owner (`ombelle`
+npm identity, web authentication), from `c3fe264c` (`packages/npm-aliases/`). They claim the unscoped names coding
+agents guess. Each has four files (`LICENSE`, `README.md`, `bin/pointer.js`, `package.json`), no dependencies and no
+install scripts; its bin prints `npx @ombelle-ui/cli@1.1.3 <command>` and exits 1, and never runs the CLI. Verified
+after publication: `latest` is 1.1.3 for both, the published `bin` is present, and `npx ombelle@1.1.3 add button` and
+`npx ombelle-ui@1.1.3 add button` print the `@ombelle-ui/cli@1.1.3 add button` command and exit 1. npm's staged
+publishing left a `0.0.0-stage` placeholder version on each name. `@ombelle/cli` stays unclaimed.
+
 The 1.1.3 release is a patch that changes the CLI only; no installed source changes. The CLI finds pnpm through
 corepack on Windows (it reads corepack's `pnpm.cmd` shims, and with no pnpm launcher on PATH runs pnpm through corepack
 when `packageManager` pins `pnpm@<version>`), bare `ps_…@1` and `rc_…@1` codes resolve at `https://ombelle-ui.com`
