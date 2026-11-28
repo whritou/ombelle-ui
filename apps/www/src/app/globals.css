@@ -605,8 +605,9 @@ main[tabindex="-1"]:focus {
 }
 
 
-/* The docs and component directory sidebars sit below the pinned 4rem header. */
-.site-sidebar > [data-sidebar-inner] {
+/* The docs and component directory sidebars sit below the pinned 4rem header. The slot selector outranks the
+   component's own `inset-block-start: 0`, whose stylesheet can load after this one. */
+[data-slot='sidebar'].site-sidebar > [data-sidebar-inner] {
   inset-block-start: 4rem;
 }
 /*
