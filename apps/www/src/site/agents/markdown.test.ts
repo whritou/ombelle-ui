@@ -4,8 +4,9 @@ import { blockDoc, blockDocs } from '../blocks/catalog'
 import { componentDoc, componentDocs } from '../components/catalog'
 import { documentationGuides } from '../docs/navigation'
 import { agentHref, blockMarkdown, componentMarkdown, guideMarkdown } from './markdown'
+import { publishedInstaller } from '../../snapshots/install-command'
 
-const cli = 'npx @ombelle-ui/cli@1.1.2'
+const cli = `npx ${publishedInstaller.packageName}@${publishedInstaller.version}`
 const get = (kind: string, id: string) => GET(new Request(`http://localhost/md/${kind}/${id}`), { params: Promise.resolve({ kind, id }) })
 
 describe('markdown pages for agents', () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { supportedBlockIds, supportedComponentIds } from '@ombelle/contracts'
 import { componentDocs } from '../components/catalog'
-import { compareVersions } from '../../snapshots/install-command'
+import { compareVersions, publishedInstaller } from '../../snapshots/install-command'
 import { buildAgentCatalog } from './catalog-json'
 import { agentRules } from './rules'
 import { GET } from '../../app/api/v1/catalog/route'
@@ -15,8 +15,8 @@ describe('buildAgentCatalog', () => {
   })
 
   it('names the published installer', () => {
-    expect(catalog.installCommand).toBe('npx @ombelle-ui/cli@1.1.2')
-    expect(catalog.cliVersion).toBe('1.1.2')
+    expect(catalog.installCommand).toBe(`npx ${publishedInstaller.packageName}@${publishedInstaller.version}`)
+    expect(catalog.cliVersion).toBe(publishedInstaller.version)
     expect(catalog.skills.install).toBe('npx skills add whritou/ombelle-ui')
   })
 
