@@ -1,11 +1,13 @@
 import { ComponentDirectory } from '../../site/components/directory'
 import { familyList } from '../../site/families'
+import { pageMetadata } from '../../site/seo'
 import { SupportMatrix } from '../../site/components/support-matrix'
 
-export const metadata = {
-  title: 'Components · Ombelle UI',
+export const metadata = pageMetadata({
+  path: '/components',
+  title: 'Components',
   description: `Browse Ombelle components in ${familyList()} and compare Liquid Glass presets.`,
-}
+})
 
 export default function ComponentsPage() {
   return (

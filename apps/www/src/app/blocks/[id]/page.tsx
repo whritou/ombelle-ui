@@ -7,6 +7,8 @@ import { BlockPlayground } from '../../../site/blocks/block-playground'
 import { componentDoc } from '../../../site/components/catalog'
 import { CodeBlockCommand } from '../../../generated/ui/components/ui/code-block'
 import { blockSources } from '../../../generated/previews/blocks'
+import { JsonLd } from '../../../site/json-ld'
+import { breadcrumbs, pageMetadata } from '../../../site/seo'
 import { publishedInstaller } from '../../../snapshots/install-command'
 
 export const dynamicParams = false
@@ -17,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const doc = blockDoc((await params).id)
-  return doc ? { title: `${doc.title} block · Ombelle UI`, description: doc.description } : {}
+  return doc ? pageMetadata({ title: `${doc.title} block`, description: doc.description, path: `/blocks/${doc.id}`, ownImage: true }) : {}
 }
 
 const release = `${publishedInstaller.packageName}@${publishedInstaller.version}`
@@ -33,6 +35,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const glass = blockGlassAvailable(doc)
   return (
     <div className="py-10">
+      <JsonLd data={breadcrumbs([{ name: 'Blocks', path: '/blocks' }, { name: doc.title, path: `/blocks/${doc.id}` }])} />
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary"><Link href="/blocks" className="underline-offset-4 hover:underline">Blocks</Link></p>
       <h1 className="mt-3 text-4xl font-black md:text-5xl">{doc.title}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{doc.description}</p>

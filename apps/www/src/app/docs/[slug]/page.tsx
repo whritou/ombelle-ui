@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation'
 import { documentationGuides } from '../../../site/docs/navigation'
 import { guideSections } from '../../../site/docs/guides'
+import { JsonLd } from '../../../site/json-ld'
+import { breadcrumbs, pageMetadata } from '../../../site/seo'
 import { Prose } from '../../../generated/ui/components/ui/prose'
 
 export const dynamicParams = false
@@ -10,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const current = documentationGuides.find(guide => guide.slug === slug)
-  return current ? { title: `${current.title} · Ombelle UI`, description: current.description } : {}
+  return current ? pageMetadata({ title: current.title, description: current.description, path: `/docs/${current.slug}`, ownImage: true }) : {}
 }
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -20,6 +22,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const sections = guideSections[guide.slug]
   const previous = documentationGuides[index - 1], next = documentationGuides[index + 1]
   return <>
+    <JsonLd data={breadcrumbs([{ name: 'Documentation', path: '/docs' }, { name: guide.title, path: `/docs/${guide.slug}` }])} />
     <p className="text-sm text-muted-foreground"><a href="/docs" className="hover:text-primary">Documentation</a> / {guide.title}</p>
     <h1 className="mt-4 text-4xl font-black md:text-5xl">{guide.title}</h1>
     <p className="mt-5 text-lg text-muted-foreground">{guide.description}</p>
