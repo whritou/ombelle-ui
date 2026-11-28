@@ -262,6 +262,14 @@ test.describe('content pages', () => {
       await page.waitForTimeout(300)
       await expect(nav).toHaveAttribute('data-state', 'expanded')
     })
+    test(`${path} keeps its sidebar below the pinned header once the page is scrolled`, async ({ page }) => {
+      await page.goto(`${site}${path}`)
+      const inner = page.locator('[data-slot="sidebar"] > [data-sidebar-inner]').first()
+      await expect(inner).toBeVisible()
+      await page.evaluate(() => window.scrollTo(0, 600))
+      await expect.poll(async () => (await inner.boundingBox())?.y).toBe(64)
+      expect((await inner.boundingBox())?.height).toBe(900 - 64)
+    })
   }
 })
 
