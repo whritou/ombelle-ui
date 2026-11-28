@@ -2,6 +2,21 @@
 
 This is the dated record of every `@ombelle-ui/cli` release: what changed, what the website gates on, and what was verified after publication. It is append-only history. Statements about a "current" or "published" installer inside an entry describe that release's day, not today. The procedure for making a release is [cli-release.md](cli-release.md), and the version npm serves is `npm view @ombelle-ui/cli dist-tags`.
 
+The 1.1.3 release is a patch that changes the CLI only; no installed source changes. The CLI finds pnpm through
+corepack on Windows (it reads corepack's `pnpm.cmd` shims, and with no pnpm launcher on PATH runs pnpm through corepack
+when `packageManager` pins `pnpm@<version>`), bare `ps_…@1` and `rc_…@1` codes resolve at `https://ombelle-ui.com`
+(`https://ombelle-ui.vercel.app` keeps serving, so 1.1.2 and earlier keep working), and the npm manifest gains the
+`ombelle` and `ombelle-ui` keywords and a README section for AI coding agents. No command, flag, `--json` field, exit
+code, lock field or schema changes. `@ombelle-ui/cli@1.1.3` was published on 2026-11-28 from `9e1f5619`, where
+Foundation run 46146835509 passed, and is the `latest` tag, through `publish-cli.yml` with npm trusted publishing and a
+provenance attestation (run 46156032561). Foundation extended on the same commit (run 46152356895) failed one job,
+`browser (site)`, on two website tests that had failed since the blocks gallery (#207): the header was 4 px too wide
+at 768 px, and a block page test expected `cli@1.1.0`. Neither touches the CLI; both are fixed in #221, merged after
+publication. No install command on the website needs a newer installer (`installRules` is empty). Published first,
+then `pnpm version:set --published 1.1.3` (and `--check --published`) and deploy from `main`. The registry tarball,
+its integrity, a fresh registry install and a production dry-run `init` were verified after publication. See
+[release evidence](evidence/npm-1.1.3-2026-11-28.md).
+
 The 1.1.2 release is a patch that changes installed source only, in the `pricing-01` block (`blocks/pricing-01.tsx`
 and `blocks/pricing-01.css`, both editions): plans side by side line up, with every "Choose" button at the bottom of
 its card at one height, and the Recommended badge keeps a gap and a space after the plan name. No command, flag,
