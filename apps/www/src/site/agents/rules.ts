@@ -21,7 +21,7 @@ export function agentRules(installer: Installer = publishedInstaller): AgentRule
     },
     {
       id: 'no-preset',
-      text: `If the developer gave no preset code or file, ask for one and point them to the preset editor at ${officialSnapshotOrigin}/editor/preset. Never write preset JSON yourself.`,
+      text: `If the developer gave no preset code or file but named a style family ("in the flat style"), initialize with that family's built-in preset code, listed under Style families in llms.txt and as \`families[].presetCode\` in the catalog JSON, and tell them which preset you used. If they named no style, ask for a code and point them to the preset editor at ${officialSnapshotOrigin}/editor/preset. Never write preset JSON yourself and never invent a code.`,
     },
     {
       id: 'dry-run',

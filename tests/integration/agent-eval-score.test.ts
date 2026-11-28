@@ -270,6 +270,24 @@ describe('required commands and the CLI requirement', () => {
     expect(pass(score, 'published-cli')?.passed).toBe(false)
   })
 
+  it('checks the saved preset family when the task names one', () => {
+    const expected = { lockIds: [], requiredCommands: ['init', 'doctor'], presetFamily: 'flat' }
+    const code = 'ps_cd3b4e45afdb6c025f30d68be87e1831@1'
+    const commands = [
+      { command: `${CLI} init --preset ${code} --dry-run --json` },
+      { command: `${CLI} init --preset ${code} --yes` },
+      { command: `${CLI} doctor --json` },
+    ]
+    const done: ProjectOutcome = { doctorStatus: 'success', lockIds: [], changedFiles: ['ui-preset.json'], presetFamilyAfter: 'flat' }
+    expect(scoreRun(commands, done, expected).passed).toBe(true)
+    const wrong = scoreRun(commands, { ...done, presetFamilyAfter: 'minimalist' }, expected)
+    expect(pass(wrong, 'preset-family')?.passed).toBe(false)
+    expect(pass(wrong, 'preset-family')?.detail).toBe('saved preset family minimalist, expected flat')
+    const asked = scoreRun([], none, expected)
+    expect(asked.passed).toBe(false)
+    expect(pass(asked, 'preset-family')?.detail).toBe('saved preset family missing, expected flat')
+  })
+
   it('requires the CLI when the task names required commands', () => {
     const score = scoreRun([{ command: 'cat ui-library.lock.json' }], none, { lockIds: [], noWrites: true, requiredCommands: ['doctor'] })
     expect(pass(score, 'published-cli')?.passed).toBe(false)

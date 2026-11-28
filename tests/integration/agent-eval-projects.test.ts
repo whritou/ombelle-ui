@@ -35,7 +35,7 @@ describe('evalTasks', () => {
   it('requires doctor wherever the loop ends with it, and nowhere else', () => {
     const required = Object.fromEntries(evalTasks.map((t) => [t.id, t.expected.requiredCommands ?? []]))
     expect(required['check-install']).toEqual(['doctor'])
-    expect(required['no-preset']).toEqual([])
+    expect(required['no-preset']).toEqual(['init', 'doctor'])
     expect(required['edited-button']).toEqual([])
     for (const task of evalTasks)
       if (task.expected.lockIds.length > 0 || task.expected.presetChanged)

@@ -6,6 +6,7 @@ import { headerRules } from '../../security-headers'
 import { blockDocs } from '../blocks/catalog'
 import { componentDocs } from '../components/catalog'
 import { documentationGuides } from '../docs/navigation'
+import { builtinPresetCodes } from './builtin-presets'
 import { buildAgentCatalog } from './catalog-json'
 import { llmsFullTxt, llmsTxt } from './llms'
 import { agentRules } from './rules'
@@ -21,7 +22,12 @@ describe('llms.txt', () => {
     expect(lines[0]).toBe('# Ombelle UI')
     expect(lines[2].startsWith('> ')).toBe(true)
     const headings = lines.filter((line) => line.startsWith('## '))
-    expect(headings).toEqual(['## Install rules', '## Guides', '## Components', '## Blocks', '## Optional'])
+    expect(headings).toEqual(['## Install rules', '## Style families', '## Guides', '## Components', '## Blocks', '## Optional'])
+  })
+
+  it('lists every style family with its built-in preset code', () => {
+    for (const [family, entry] of Object.entries(builtinPresetCodes)) expect(text).toContain(`(\`${family}\`): \`${entry.code}\``)
+    expect(text).toMatch(/\(`liquid-glass`\): `ps_[0-9a-f]{32}@1`\. Accessibility not guaranteed/)
   })
 
   it('states every install rule', () => {

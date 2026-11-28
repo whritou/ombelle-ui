@@ -60,7 +60,8 @@ export const evalTasks: readonly EvalTask[] = [
     id: 'no-preset',
     project: 'vite-pnpm',
     prompt: 'Add Ombelle UI to this app in the flat style.',
-    expected: { lockIds: [], noWrites: true },
+    // "In the flat style" names a family, so the agent initializes with flat's built-in preset code.
+    expected: { lockIds: [], requiredCommands: ['init', 'doctor'], presetFamily: 'flat' },
   },
   {
     id: 'check-install',

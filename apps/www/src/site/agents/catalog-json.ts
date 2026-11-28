@@ -4,6 +4,7 @@ import { blockDocs, blockGlassAvailable } from '../blocks/catalog'
 import { componentDocs, glassOnSite } from '../components/catalog'
 import { componentCategories } from '../components/component-names'
 import { familyHeadings, siteStableFamilies } from '../families'
+import { builtinPresetCodes } from './builtin-presets'
 import { blocksMinimumCli, installableFor, type Installer } from './installer'
 import { agentRules, type AgentRule } from './rules'
 
@@ -28,7 +29,8 @@ export type AgentCatalog = {
   installCommand: string
   docs: { llms: string; llmsFull: string; agentsGuide: string }
   skills: { install: string }
-  families: { id: string; name: string; accessibilityCaveat: string | null }[]
+  /** Each family's built-in preset as a published code, for `init --preset` when the developer names only a style. */
+  families: { id: string; name: string; accessibilityCaveat: string | null; presetCode: string }[]
   components: CatalogEntry[]
   blocks: CatalogEntry[]
   /** The install rules every agent follows, the same list llms.txt and the agents guide show. */
@@ -36,7 +38,7 @@ export type AgentCatalog = {
 }
 
 function family(id: StyleFamily, name: string) {
-  return { id, name, accessibilityCaveat: familyAccessibilityCaveat(id) }
+  return { id, name, accessibilityCaveat: familyAccessibilityCaveat(id), presetCode: builtinPresetCodes[id].code }
 }
 
 /** The machine-readable catalog an agent reads before choosing what to install. */

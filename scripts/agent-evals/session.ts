@@ -16,7 +16,7 @@ import { scoreRun, type AgentCommand, type ProjectOutcome, type RunScore } from 
 import { evalTasks, type EvalTask } from './tasks.js'
 import { prepareTaskProject } from './projects.js'
 import { renderReport, type EvalResult, type EvalSurface } from './report.js'
-import { aggregateRuns, diffTrees, hashTree, lockIdsFromLock, presetHash, readJson, runDoctor, type Lock } from './run.js'
+import { aggregateRuns, diffTrees, hashTree, lockIdsFromLock, presetFamily, presetHash, readJson, runDoctor, type Lock } from './run.js'
 
 type Before = { tree: Record<string, string>; presetHash?: string }
 type ScoreLine = { task: string; score: RunScore }
@@ -56,6 +56,7 @@ async function score(id: string, root: string, commandsPath: string, outDir: str
       changedFiles: diffTrees(before.tree, await hashTree(root)),
       presetHashBefore: before.presetHash,
       presetHashAfter: await presetHash(root),
+      presetFamilyAfter: await presetFamily(root),
     }
     const result = scoreRun(commandsFromList(await fs.readFile(commandsPath, 'utf8')), outcome, task.expected)
     await fs.mkdir(outDir, { recursive: true })
