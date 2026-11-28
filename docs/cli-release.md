@@ -124,9 +124,9 @@ Coding agents look for the installer under the names they guess: `npm view ombel
 
 `scripts/cli-public-package.mjs` produces the published manifest and README; `scripts/pack-cli.mjs` writes them into the candidate. The keywords include `ombelle` and `ombelle-ui` so `npm search` matches either name, and the README has a "For AI coding agents" section pointing at `https://ombelle-ui.com/llms.txt`, the agent skills (`npx skills add whritou/ombelle-ui`) and the dry-run-then-`--yes` install loop. It reaches npm with the next CLI release; the registry page of an existing version does not change.
 
-### Name pointers (unpublished)
+### Name pointers
 
-`packages/npm-aliases/ombelle` and `packages/npm-aliases/ombelle-ui` are two tiny packages that would hold the unscoped names. They are not workspace packages and nothing publishes them automatically. Each has no dependencies, no install scripts and one bin that prints `npx @ombelle-ui/cli@<version> …` (its own package version) and exits 1. It never runs, downloads or imports the CLI, so a mistyped name can never install or execute code. `packages/npm-aliases/test/pointers.test.ts` checks this.
+`packages/npm-aliases/ombelle` and `packages/npm-aliases/ombelle-ui` are two tiny packages that hold the unscoped names `ombelle` and `ombelle-ui` on npm, published by the owner at 1.1.3 on 28 November 2026 (see [CLI release history](cli-release-history.md)). They are not workspace packages and nothing publishes them automatically. Each has no dependencies, no install scripts and one bin that prints `npx @ombelle-ui/cli@<version> …` (its own package version) and exits 1. It never runs, downloads or imports the CLI, so a mistyped name can never install or execute code. `packages/npm-aliases/test/pointers.test.ts` checks this.
 
 Their `version` follows the published installer: `version:set --published <version>` updates both, and `version:set --check --published` fails if they disagree. A pointer published at an older version still prints a working command, so republishing them on every release is optional.
 
@@ -143,5 +143,7 @@ Confirm each lists exactly `LICENSE`, `README.md`, `bin/pointer.js` and `package
 npm publish ./packages/npm-aliases/ombelle --access public --ignore-scripts
 npm publish ./packages/npm-aliases/ombelle-ui --access public --ignore-scripts
 ```
+
+npm 11.19.0 warns that it corrected `"bin[ombelle]" script name bin/pointer.js` and removed it; the warning is misleading. It only drops the leading `./`, and the published manifest keeps `"bin": {"ombelle": "bin/pointer.js"}`. Confirm with `npm view <name>@<version> bin` after publishing. With npm's staged publishing, a first publish of a new name also leaves a `0.0.0-stage` placeholder version; `latest` points at the real version.
 
 Check with `npx ombelle@<version> add button`: it must print the `@ombelle-ui/cli` command and exit 1. `@ombelle/cli` is a scoped name and needs the `ombelle` npm organization; claiming it is a separate decision. Record the publication in [CLI release history](cli-release-history.md).
