@@ -18,7 +18,7 @@ Both use the `radix-nova` style, `neutral` base colour, CSS variables and Tailwi
 
 ## Dependency updates since generation
 
-On 26 December 2026 the four `pnpm-lock.yaml` files were updated in place, without running `shadcn init` again, to resolve vulnerable packages to patched versions: `vite` 8.3.8, `cross-spawn` 7.1.2, `postcss-selector-parser` 7.2.1, and `semver` 6.3.2 and 7.8.6. The manifests and every template file are still the original output. A regeneration replaces these locks, so run `pnpm audit` in each fixture afterwards.
+On 26 December 2026 the four `pnpm-lock.yaml` files were updated in place, without running `shadcn init` again, to resolve vulnerable packages to patched versions: `vite` 8.3.8, `cross-spawn` 7.1.2, `postcss-selector-parser` 7.2.1, and `semver` 6.3.2 and 7.8.6. `minimatch` 10 then moved to 11.0.26 by updating its parents within the declared ranges: `shadcn` 4.24.1, `typescript-eslint` 8.77.0 and, in the Vite fixtures, `eslint` 10.17.0. The manifests and every template file are still the original output. A regeneration replaces these locks, so run `pnpm audit` in each fixture afterwards.
 
 ## Base UI fixtures
 
