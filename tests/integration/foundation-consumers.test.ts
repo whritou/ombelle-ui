@@ -42,7 +42,7 @@ test.each(['flat', 'liquid-glass'] as const)(
         await fs.readFile(path.join(row.root, 'package.json'), 'utf8'),
       )
       expect(pkg.dependencies['@radix-ui/react-accordion']).toBeUndefined()
-      expect(pkg.dependencies['@radix-ui/react-dialog']).toBe('1.3.1')
+      expect(pkg.dependencies['@radix-ui/react-dialog']).toBe('1.3.5')
       expect(row.artifacts.map((a) => a.logicalPath)).toContain(
         'components/ui/button.tsx',
       )
