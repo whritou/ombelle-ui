@@ -68,7 +68,7 @@ Triggers have a preferred 44 by 44 CSS pixel minimum target. Semantic tokens dis
 
 Compilation emits components/ui/tabs.tsx, components/ui/tabs.css, and examples/tabs.tsx plus shared utility/theme files. Keep the colocated CSS import. The example includes a labelled list and disabled trigger. Installer dry-run, file ownership, alias rewriting, and conflict safeguards apply; --yes accepts a safe plan.
 
-Runtime dependencies are exactly React 19.3.1, @radix-ui/react-tabs 1.2.1 (MIT), clsx 2.1.1, and tailwind-merge 3.7.0. Generated Tabs dependencies include only its own primitive and shared utilities.
+Runtime dependencies are exactly React 19.3.1, @radix-ui/react-tabs 1.2.5 (MIT), clsx 2.1.1, and tailwind-merge 3.7.0. Generated Tabs dependencies include only its own primitive and shared utilities.
 
 Focused catalog/compiler checks and a local agent-operated Chromium probe cover this implementation. Shared preview and generated consumer matrix evidence belongs to the final M2 verification task. Human NVDA and VoiceOver review remains pending.
 

@@ -65,7 +65,7 @@ These variants need CLI **0.7.3** or later, including in component recipes. Leav
 
 Online green follows each kit: `oklch(62% 0.15 150)`, `#15803d`, `#2f6b3a` or `#7ce38b`. Offline uses the muted colour. In forced colors the avatar uses `Canvas` with a `CanvasText` border. The status dot is filled with `CanvasText` when online and hollow when offline, so presence doesn't depend on colour.
 
-Compilation emits `components/ui/avatar.tsx`, `components/ui/avatar.css` and `examples/avatar.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-avatar 1.3.1 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
+Compilation emits `components/ui/avatar.tsx`, `components/ui/avatar.css` and `examples/avatar.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-avatar 1.3.4 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
 
 See [the batch 2 verification record](../evidence/next-components-batch-2.md).
 

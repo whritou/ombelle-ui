@@ -40,7 +40,7 @@ export function SettingsSheet() {
 
 `Sheet` preserves the primitive's `open`, `defaultOpen` and `onOpenChange` behavior. DOM parts forward native primitive props, event handlers and React 19 refs. Always provide `SheetTitle` and an appropriate description; primitive accessibility props remain available for alternate labeling. `SheetHeader` and `SheetFooter` are native divs. `SheetClose` is a composable close control; the built-in icon close is independently named “Close”, and `closeLabel` on `SheetContent` changes that name.
 
-The Radix edition uses `@radix-ui/react-dialog` 1.3.1. Compose triggers and close controls with `asChild`, for example `<SheetTrigger asChild><Button>Edit settings</Button></SheetTrigger>`.
+The Radix edition uses `@radix-ui/react-dialog` 1.3.5. Compose triggers and close controls with `asChild`, for example `<SheetTrigger asChild><Button>Edit settings</Button></SheetTrigger>`.
 
 The Base UI edition uses `Dialog` from `@base-ui/react/dialog` 1.9.0. Compose with `render`, for example `<SheetTrigger render={<Button />}>Edit settings</SheetTrigger>`. Base UI uses `Popup` and `Backdrop` and forwards their native props. Its default render bridge adds `data-state="open" | "closed"` alongside Base UI's attributes; supplying a custom `render` replaces that bridge.
 

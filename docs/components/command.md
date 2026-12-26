@@ -82,7 +82,7 @@ export function ProjectSearch() {
 
 The recipe editor sets the presentation (inline or dialog), the placeholder and empty text, and up to four groups of commands with optional shortcuts. Compilation emits `components/ui/command.tsx`, `components/ui/command.css` and `examples/command.tsx`.
 
-Runtime dependencies of the Radix edition are React 19.3.1, cmdk 1.1.1 (MIT), @radix-ui/react-dialog 1.3.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The Base UI edition uses @base-ui/react 1.9.0 and does not install cmdk.
+Runtime dependencies of the Radix edition are React 19.3.1, cmdk 1.1.1 (MIT), @radix-ui/react-dialog 1.3.5, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The Base UI edition uses @base-ui/react 1.9.0 and does not install cmdk.
 
 ## Editions
 

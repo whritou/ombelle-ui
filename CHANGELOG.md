@@ -4,6 +4,13 @@ Entries are written for someone upgrading a project. From 1.0 each release group
 
 ## Unreleased
 
+**Upgrade.** Run `ombelle update` with this CLI to raise the Radix packages of installed Radix components. A version your project already declares at or above the new one is kept.
+
+**Installed source**
+
+- Radix edition: the CLI installs the current patch and minor releases of the 26 Radix packages, for example Dialog 1.3.5 (from 1.3.1), Select 2.5.0 (from 2.4.1), Slider 1.7.0 (from 1.6.1) and Tooltip 1.5.0 (from 1.4.1). No component file changes, and the Base UI edition is unchanged.
+- Sheet and Dialog keep their accessible name when you give their title your own `id`. With Radix Dialog 1.3.1, `aria-labelledby` kept pointing at the generated id, so a screen reader found no name.
+
 ## 1.1.3 — 28 November 2026
 
 A patch release: the CLI finds pnpm through corepack on Windows, resolves preset codes at the new site address, and its npm page points coding agents to the install rules. Nothing breaks, and no installed source changes.

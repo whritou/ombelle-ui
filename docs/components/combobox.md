@@ -57,7 +57,7 @@ export function PresetPicker({ presets, onAdd }: { presets: string[]; onAdd(name
 
 The recipe editor sets the mode (single or multiple), whether to offer Create, the selected options, the label, placeholder and empty text, and the options with an optional group. Compilation emits `components/ui/combobox.tsx`, `components/ui/combobox.css` and `examples/combobox.tsx`.
 
-Runtime dependencies of the Radix edition are React 19.3.1, @radix-ui/react-popover 1.3.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The Base UI edition uses @base-ui/react 1.9.0 in place of Radix Popover.
+Runtime dependencies of the Radix edition are React 19.3.1, @radix-ui/react-popover 1.4.0, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The Base UI edition uses @base-ui/react 1.9.0 in place of Radix Popover.
 
 ## Editions
 

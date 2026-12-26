@@ -10,7 +10,7 @@ import { snapshotTree } from '../helpers/tree.js'
 
 const roots: string[] = []
 const id = 'tabs' as const
-const dependencies = [{ name: '@radix-ui/react-tabs', version: '1.2.1' }]
+const dependencies = [{ name: '@radix-ui/react-tabs', version: '1.2.5' }]
 
 afterEach(async () => {
   for (const root of roots.splice(0))

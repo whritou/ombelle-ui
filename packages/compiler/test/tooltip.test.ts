@@ -58,7 +58,7 @@ it.each(supportedStyleFamilies)(
     ])
       expect(find('examples/tooltip.tsx')).toContain(text)
     expect(result.dependencies).toEqual([
-      { name: '@radix-ui/react-tooltip', version: '1.4.1' },
+      { name: '@radix-ui/react-tooltip', version: '1.5.0' },
       { name: 'clsx', version: '2.1.1' },
       { name: 'react', version: '19.3.1' },
       { name: 'tailwind-merge', version: '3.7.0' },

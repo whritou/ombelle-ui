@@ -65,7 +65,7 @@ A link keeps link semantics: it is announced as a link and follows `href` on Ent
 
 ## Radix edition
 
-Projects whose `components.json` uses `radix-nova` or `new-york`, and projects without `components.json`, receive the Radix Button. It renders a native `button` and supports `asChild` through `@radix-ui/react-slot` 1.5.0 to render another element, such as a link, with Button styling. `loading` is ignored with `asChild`.
+Projects whose `components.json` uses `radix-nova` or `new-york`, and projects without `components.json`, receive the Radix Button. It renders a native `button` and supports `asChild` through `@radix-ui/react-slot` 1.5.3 to render another element, such as a link, with Button styling. `loading` is ignored with `asChild`.
 
 ## Base UI edition
 

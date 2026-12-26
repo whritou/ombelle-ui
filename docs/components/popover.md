@@ -67,7 +67,7 @@ Opening moves focus into the content, to its first focusable element or the cont
 
 Forced colors use `Canvas` with a `CanvasText` border, remove shadows, and use `Highlight` for focus. Reduced motion removes the fade.
 
-Compilation emits `components/ui/popover.tsx`, `components/ui/popover.css` and `examples/popover.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-popover 1.3.1 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
+Compilation emits `components/ui/popover.tsx`, `components/ui/popover.css` and `examples/popover.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-popover 1.4.0 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
 
 See [the batch 2 verification record](../evidence/next-components-batch-2.md). Consumer-matrix rows, the browser e2e suite, and human screen-reader review are pending.
 

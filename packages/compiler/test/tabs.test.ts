@@ -49,7 +49,7 @@ it.each(supportedStyleFamilies)(
     ])
       expect(find('examples/tabs.tsx')).toContain(text)
     expect(result.dependencies).toEqual([
-      { name: '@radix-ui/react-tabs', version: '1.2.1' },
+      { name: '@radix-ui/react-tabs', version: '1.2.5' },
       { name: 'clsx', version: '2.1.1' },
       { name: 'react', version: '19.3.1' },
       { name: 'tailwind-merge', version: '3.7.0' },

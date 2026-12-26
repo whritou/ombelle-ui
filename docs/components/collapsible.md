@@ -35,7 +35,7 @@ export function Shadow() {
 
 ## Recipe
 
-The recipe editor sets `defaultOpen`, the trigger label and one to six rows. Compilation emits `components/ui/collapsible.tsx`, `components/ui/collapsible.css` and `examples/collapsible.tsx`. Runtime dependencies are React 19.3.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0 for the chevron, plus @radix-ui/react-collapsible 1.2.1 in the Radix edition.
+The recipe editor sets `defaultOpen`, the trigger label and one to six rows. Compilation emits `components/ui/collapsible.tsx`, `components/ui/collapsible.css` and `examples/collapsible.tsx`. Runtime dependencies are React 19.3.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0 for the chevron, plus @radix-ui/react-collapsible 1.2.5 in the Radix edition.
 
 ## Base UI edition
 

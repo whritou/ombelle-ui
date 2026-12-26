@@ -90,7 +90,7 @@ The root has a 24 by 24 CSS pixel target with semantic background/foreground and
 
 Compilation emits `components/ui/checkbox.tsx`, `components/ui/checkbox.css`, and `examples/checkbox.tsx`, plus shared utility and theme artifacts. Keep the colocated CSS import when moving the source. The generated example includes labelled required/invalid and mixed controls. The installer respects aliases, destination paths, ownership hashes, dry-run, and conflict checks; `--yes` does not bypass modified-file conflicts.
 
-Runtime dependencies are exactly React 19.3.1, `@radix-ui/react-checkbox` 1.4.1 (MIT), `lucide-react` 1.55.0 (ISC), clsx 2.1.1, and tailwind-merge 3.7.0. Generated components have no Ombelle runtime dependency. Primitive dependencies are scoped to this component's imports.
+Runtime dependencies are exactly React 19.3.1, `@radix-ui/react-checkbox` 1.4.5 (MIT), `lucide-react` 1.55.0 (ISC), clsx 2.1.1, and tailwind-merge 3.7.0. Generated components have no Ombelle runtime dependency. Primitive dependencies are scoped to this component's imports.
 
 Focused catalog/compiler checks and a local Chromium behavior probe cover this implementation. Full preview/generated-consumer matrix coverage is part of the shared final M2 verification task. Human NVDA and VoiceOver review remains pending; this page does not claim that review or certify consuming applications.
 

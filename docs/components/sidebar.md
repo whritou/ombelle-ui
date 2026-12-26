@@ -56,7 +56,7 @@ const [open, setOpen] = React.useState(() => localStorage.getItem('sidebar') !==
 
 ## Recipe
 
-The recipe sets `collapsible`, `side`, `variant`, the header label and up to three groups of up to eight items. Compilation emits `components/ui/sidebar.tsx`, `components/ui/sidebar.css` and `examples/sidebar.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-dialog 1.3.1, @radix-ui/react-collapsible 1.2.1, @radix-ui/react-slot 1.5.0, @radix-ui/react-tooltip 1.4.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The sheet, tooltips, items, small buttons and search field repeat the family's Sheet, Tooltip, Dropdown Menu, Toolbar and Input styles under their own slots.
+The recipe sets `collapsible`, `side`, `variant`, the header label and up to three groups of up to eight items. Compilation emits `components/ui/sidebar.tsx`, `components/ui/sidebar.css` and `examples/sidebar.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-dialog 1.3.5, @radix-ui/react-collapsible 1.2.5, @radix-ui/react-slot 1.5.3, @radix-ui/react-tooltip 1.5.0, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The sheet, tooltips, items, small buttons and search field repeat the family's Sheet, Tooltip, Dropdown Menu, Toolbar and Input styles under their own slots.
 
 ## Base UI edition
 

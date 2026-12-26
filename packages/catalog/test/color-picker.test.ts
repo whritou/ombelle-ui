@@ -21,7 +21,7 @@ const block = (file: string, name: string) => {
 describe('Color Picker', () => {
   it('provides ColorPicker, ColorPickerSwatches and ColorPickerPair, on Radix Popover and Slider and on Base UI', () => {
     expectComponentContract('color-picker', { client: true, parts: ['ColorPicker', 'ColorPickerSwatches', 'ColorPickerPair'], slots,
-      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-popover', version: '1.3.1' }, { name: '@radix-ui/react-slider', version: '1.6.1' },
+      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-popover', version: '1.4.0' }, { name: '@radix-ui/react-slider', version: '1.7.0' },
         { name: 'clsx', version: '2.1.1' }, { name: 'tailwind-merge', version: '3.7.0' }, { name: 'lucide-react', version: '1.55.0' }],
       selectors: ["[data-slot='color-picker-trigger']", "[data-slot='color-picker-content']", "[data-slot='color-picker-area-thumb']", "[data-slot='color-picker-hue-thumb']"],
       glass: 'stable' })

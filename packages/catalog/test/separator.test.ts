@@ -12,7 +12,7 @@ describe('Separator catalog contract', () => {
       slots: ['separator', 'separator-label'],
       dependencies: [
         { name: 'react', version: '19.3.1' },
-        { name: '@radix-ui/react-separator', version: '1.2.0' },
+        { name: '@radix-ui/react-separator', version: '1.2.3' },
         { name: 'clsx', version: '2.1.1' },
         { name: 'tailwind-merge', version: '3.7.0' },
       ],

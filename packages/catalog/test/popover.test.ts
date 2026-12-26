@@ -31,7 +31,7 @@ describe('Popover catalog contract', () => {
       ],
       dependencies: [
         { name: 'react', version: '19.3.1' },
-        { name: '@radix-ui/react-popover', version: '1.3.1' },
+        { name: '@radix-ui/react-popover', version: '1.4.0' },
         { name: 'clsx', version: '2.1.1' },
         { name: 'tailwind-merge', version: '3.7.0' },
       ],

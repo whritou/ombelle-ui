@@ -40,7 +40,7 @@ export function Presets({ data }: { data: Preset[] }) {
 
 ## Recipe
 
-The recipe sets `selection`, `columnVisibility`, `facets` and `pagination`, and the caption; its rows are a fixed list of catalog components. Compilation emits `components/ui/data-table.tsx`, `components/ui/data-table.css` and `examples/data-table.tsx`. Runtime dependencies are React 19.3.1, @tanstack/react-table 9.3.1, @radix-ui/react-dropdown-menu 2.2.1, @radix-ui/react-popover 1.3.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0.
+The recipe sets `selection`, `columnVisibility`, `facets` and `pagination`, and the caption; its rows are a fixed list of catalog components. Compilation emits `components/ui/data-table.tsx`, `components/ui/data-table.css` and `examples/data-table.tsx`. Runtime dependencies are React 19.3.1, @tanstack/react-table 9.3.1, @radix-ui/react-dropdown-menu 2.3.0, @radix-ui/react-popover 1.4.0, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0.
 
 ## Base UI edition
 

@@ -44,7 +44,7 @@ export function NoPresets() {
 
 ## Recipe
 
-The recipe editor sets `media` (`icon` or `none`), the title, the description and the two action labels; an empty secondary label drops that action. A recipe compiles only its own component, so its preview draws the actions as native buttons marked `data-empty-action="primary"` or `"secondary"`, styled like each family's Button. Compilation emits `components/ui/empty.tsx`, `components/ui/empty.css` and `examples/empty.tsx`. Runtime dependencies are React 19.3.1, clsx 2.1.1 and tailwind-merge 3.7.0, plus @radix-ui/react-slot 1.5.0 in the Radix edition or @base-ui/react 1.9.0 (for `useRender`) in the Base UI edition.
+The recipe editor sets `media` (`icon` or `none`), the title, the description and the two action labels; an empty secondary label drops that action. A recipe compiles only its own component, so its preview draws the actions as native buttons marked `data-empty-action="primary"` or `"secondary"`, styled like each family's Button. Compilation emits `components/ui/empty.tsx`, `components/ui/empty.css` and `examples/empty.tsx`. Runtime dependencies are React 19.3.1, clsx 2.1.1 and tailwind-merge 3.7.0, plus @radix-ui/react-slot 1.5.3 in the Radix edition or @base-ui/react 1.9.0 (for `useRender`) in the Base UI edition.
 
 ## Liquid glass
 

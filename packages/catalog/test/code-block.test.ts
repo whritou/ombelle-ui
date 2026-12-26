@@ -105,7 +105,7 @@ describe('Code Block', () => {
       expect(template.content).toContain('export const commandRunners')
     }
     expect(getTemplate(getCatalog('0.1.0'), 'code-block').dependencies).toEqual([{ name: 'react', version: '19.3.1' },
-      { name: '@radix-ui/react-tabs', version: '1.2.1' }, { name: 'clsx', version: '2.1.1' }, { name: 'tailwind-merge', version: '3.7.0' }])
+      { name: '@radix-ui/react-tabs', version: '1.2.5' }, { name: 'clsx', version: '2.1.1' }, { name: 'tailwind-merge', version: '3.7.0' }])
     expect(getTemplate(getCatalog('0.1.0'), 'code-block', 'base').dependencies.map((d) => d.name).sort())
       .toEqual(['@base-ui/react', 'clsx', 'react', 'tailwind-merge'])
     expect(styleSupport('code-block', 'liquid-glass')).toBe('stable')
@@ -118,7 +118,7 @@ describe('Code Block', () => {
 
   it('meets the shared component contract with its stylesheets', () => {
     expectComponentContract('code-block', { client: true, parts, slots,
-      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-tabs', version: '1.2.1' },
+      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-tabs', version: '1.2.5' },
         { name: 'clsx', version: '2.1.1' }, { name: 'tailwind-merge', version: '3.7.0' }],
       selectors: ["[data-slot='code-block']", "[data-slot='code-block-code']", "[data-slot='code-block-tab']", "[data-slot='code-block-copy']"],
       glass: 'stable' })

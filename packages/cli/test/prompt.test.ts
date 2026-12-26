@@ -15,7 +15,7 @@ async function project() {
   // Pretend dependencies are installed so applying needs no package manager.
   const pkg = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'))
   Object.assign(pkg.dependencies, {
-    '@radix-ui/react-slot': '1.5.0', 'class-variance-authority': '0.7.1', clsx: '2.1.1', 'tailwind-merge': '3.7.0',
+    '@radix-ui/react-slot': '1.5.3', 'class-variance-authority': '0.7.1', clsx: '2.1.1', 'tailwind-merge': '3.7.0',
   })
   await fs.writeFile(path.join(root, 'package.json'), JSON.stringify(pkg))
   const io = { stdout() {}, stderr() {} }

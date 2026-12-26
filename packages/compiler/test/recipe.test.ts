@@ -143,7 +143,7 @@ it('omits the unused Slot dependency only for native recipe Buttons and resolves
   ])
   expect(ordinary.dependencies).toContainEqual({
     name: '@radix-ui/react-slot',
-    version: '1.5.0',
+    version: '1.5.3',
   })
   const source = recipe.artifacts.find(
     ({ kind }) => kind === 'component',

@@ -10,7 +10,7 @@ import { snapshotTree } from '../helpers/tree.js'
 
 const roots: string[] = []
 const id = 'switch' as const
-const dependencies = [{ name: '@radix-ui/react-switch', version: '1.4.1' }]
+const dependencies = [{ name: '@radix-ui/react-switch', version: '1.4.5' }]
 
 afterEach(async () => {
   for (const root of roots.splice(0))

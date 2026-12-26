@@ -77,13 +77,13 @@ it.each(['vite', 'next'] as const)(
     expect(add.code, JSON.stringify(add.data)).toBe(0)
     const pkg = JSON.parse(await fs.readFile(root + '/package.json', 'utf8'))
     expect(pkg.packageManager).toBe('npm@11.19.0')
-    expect(pkg.dependencies['@radix-ui/react-dialog']).toBe('1.3.1')
+    expect(pkg.dependencies['@radix-ui/react-dialog']).toBe('1.3.5')
     const lock = JSON.parse(
       await fs.readFile(root + '/package-lock.json', 'utf8'),
     )
     expect(lock.lockfileVersion).toBe(3)
     expect(lock.packages['node_modules/@radix-ui/react-dialog'].version).toBe(
-      '1.3.1',
+      '1.3.5',
     )
     const pinned = JSON.parse(await fs.readFile(npmFixtureLock(framework), 'utf8'))
     for (const [key, entry] of Object.entries<any>(pinned.packages))

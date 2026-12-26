@@ -56,7 +56,7 @@ describe('Dropdown Menu catalog contract', () => {
       ],
       dependencies: [
         { name: 'react', version: '19.3.1' },
-        { name: '@radix-ui/react-dropdown-menu', version: '2.2.1' },
+        { name: '@radix-ui/react-dropdown-menu', version: '2.3.0' },
         { name: 'clsx', version: '2.1.1' },
         { name: 'tailwind-merge', version: '3.7.0' },
         { name: 'lucide-react', version: '1.55.0' },

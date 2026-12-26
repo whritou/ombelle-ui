@@ -44,7 +44,7 @@ export function SignInOptions() {
 
 Forced colors draw every rule in `CanvasText`. All dimensions are logical, so the label and vertical rules follow the text direction.
 
-Compilation emits `components/ui/separator.tsx`, `components/ui/separator.css` and `examples/separator.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-separator 1.2.0 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
+Compilation emits `components/ui/separator.tsx`, `components/ui/separator.css` and `examples/separator.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-separator 1.2.3 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
 
 See [the batch 2 verification record](../evidence/next-components-batch-2.md).
 

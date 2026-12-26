@@ -51,7 +51,7 @@ export function Formatting() {
 
 The recipe editor sets `type`, `variant`, the selected item ids, the group label, and two to six items (`label`, and `iconOnly`, which names the item by its label). A single group may select at most one item, and only items in the recipe.
 
-Compilation emits `components/ui/toggle-group.tsx`, `components/ui/toggle-group.css` and `examples/toggle-group.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-toggle-group 1.2.1 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0. The Base UI edition uses @base-ui/react 1.9.0 instead of the Radix package.
+Compilation emits `components/ui/toggle-group.tsx`, `components/ui/toggle-group.css` and `examples/toggle-group.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-toggle-group 1.2.5 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0. The Base UI edition uses @base-ui/react 1.9.0 instead of the Radix package.
 
 ## Base UI edition
 

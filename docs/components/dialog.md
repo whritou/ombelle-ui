@@ -65,7 +65,7 @@ import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, Dial
 
 ## Radix edition
 
-Projects whose `components.json` uses `radix-nova` or `new-york`, and projects without `components.json`, receive the Radix Dialog from `@radix-ui/react-dialog` 1.3.1. `Dialog`, `DialogTrigger` and `DialogClose` are Radix's own parts; `asChild` renders the trigger or close button as another component.
+Projects whose `components.json` uses `radix-nova` or `new-york`, and projects without `components.json`, receive the Radix Dialog from `@radix-ui/react-dialog` 1.3.5. `Dialog`, `DialogTrigger` and `DialogClose` are Radix's own parts; `asChild` renders the trigger or close button as another component.
 
 ## Base UI edition
 
