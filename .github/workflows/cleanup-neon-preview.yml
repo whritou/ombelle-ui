@@ -1,14 +1,12 @@
 name: Clean up Neon preview branches
 # The Vercel Neon integration creates a Neon branch "preview/<git branch>" for every preview deployment and never
-# deletes it; Neon Free allows 10 branches, so leaks break every pull request preview. Three triggers close the gaps:
-#   * pull_request_target closed: unlike pull_request, it runs with repository secrets for Dependabot's pull requests
-#     (Dependabot-triggered pull_request runs get none, which is how leaks happened). It is safe because the job checks
-#     out only the base branch's cleanup script, never the pull request's code, and the script validates the branch name.
-#   * delete: a branch removed without a pull request.
-#   * schedule: a daily sweep of whatever the other two missed (an API timeout, a branch that never had a pull request).
+# deletes it; Neon Free allows 10 branches, so leaks break every pull request preview. Two triggers close the gaps:
+#   * delete: a git branch is deleted, which GitHub does itself when a pull request merges and Dependabot does when it
+#     closes one. The run uses the default branch's workflow and has the repository secrets, for Dependabot too.
+#   * schedule: a daily sweep of whatever the first one missed, such as an API timeout.
+# There is no pull_request_target trigger: since 2 December 2026 GitHub blocks it by default in public repositories, and
+# every such run ended in startup_failure.
 on:
-  pull_request_target:
-    types: [closed]
   delete:
   schedule:
     - cron: '41 4 * * *'
@@ -25,14 +23,14 @@ permissions:
   contents: read
   pull-requests: read
 concurrency:
-  group: cleanup-neon-preview
+  # One group per branch: a shared group keeps a single pending run and cancels the others when several branches go at once.
+  group: cleanup-neon-preview-${{ github.event_name == 'delete' && github.event.ref || 'manual-or-sweep' }}
   cancel-in-progress: false
 jobs:
   cleanup:
-    # Pull requests from forks get no secrets and no Neon preview branch. A delete event for a tag is not a branch.
+    # A delete event for a tag is not a branch.
     if: >-
       github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository) ||
       (github.event_name == 'delete' && github.event.ref_type == 'branch')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -41,21 +39,19 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       # A branch name from an event is data: pass it through the environment, never into the script text.
       EVENT_NAME: ${{ github.event_name }}
-      PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
       DELETED_REF: ${{ github.event.ref }}
       INPUT_BRANCH: ${{ inputs.branch }}
       INPUT_DRY_RUN: ${{ inputs.dry_run }}
     steps:
-      # Default checkout of a pull_request_target run is the base branch; only the script is fetched.
+      # Every trigger checks out the default branch; only the script is fetched.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: scripts/cleanup-neon-preview.sh
           sparse-checkout-cone-mode: false
-      - name: Delete the preview database branch of a closed pull request or deleted branch
-        if: github.event_name == 'pull_request_target' || github.event_name == 'delete' || (github.event_name == 'workflow_dispatch' && inputs.branch != '')
+      - name: Delete the preview database branch of a deleted branch
+        if: github.event_name == 'delete' || (github.event_name == 'workflow_dispatch' && inputs.branch != '')
         run: |
           case "$EVENT_NAME" in
-            pull_request_target) branch="$PR_HEAD_REF" ;;
             delete) branch="$DELETED_REF" ;;
             *) branch="$INPUT_BRANCH" ;;
           esac

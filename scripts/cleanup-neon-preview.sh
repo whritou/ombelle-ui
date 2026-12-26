@@ -5,12 +5,11 @@
 #
 # Usage:
 #   NEON_API_KEY=… scripts/cleanup-neon-preview.sh <git branch>
-#       Delete preview/<git branch>. Used when a pull request closes or a branch is deleted.
+#       Delete preview/<git branch>. Used when a git branch is deleted.
 #   NEON_API_KEY=… scripts/cleanup-neon-preview.sh --sweep <live-branches-file> [--dry-run]
 #       Delete every preview/* branch whose git branch is not listed in the file (one name per
 #       line: every git branch plus the head branch of every open pull request). The sweep
-#       catches what the single-branch path missed: closes by Dependabot, API timeouts, and
-#       branches that never had a pull request.
+#       catches what the single-branch path missed, such as an API timeout.
 #
 # Safety checks, all kept from the single-branch script and extended for the sweep:
 #   * only names that start with "preview/" are ever deleted;
