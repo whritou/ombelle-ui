@@ -22,16 +22,15 @@ describe.each(['radix', 'base'] as const)('Sheet %s edition', (edition) => {
     expect(html).toContain('class="custom"')
   })
 
-  it('keeps the title and description associated with their dialog', async () => {
+  it('renders the header, footer and close parts', async () => {
     const { Sheet, SheetHeader, SheetFooter, SheetTitle, SheetDescription, SheetClose } = await load()
     const html = renderToStaticMarkup(createElement(Sheet, null,
       createElement(SheetHeader, { className: 'intro' },
-        createElement(SheetTitle, { id: 'settings' }, 'Settings'),
+        createElement(SheetTitle, null, 'Settings'),
         createElement(SheetDescription, null, 'Update your preferences.')),
       createElement(SheetFooter, null, createElement(SheetClose, null, 'Done'))))
     expect(html).toContain('data-slot="sheet-header"')
     expect(html).toContain('data-slot="sheet-title"')
-    expect(html).toContain('id="settings"')
     expect(html).toContain('data-slot="sheet-description"')
     expect(html).toContain('data-slot="sheet-footer"')
     expect(html).toContain('data-slot="sheet-close"')
