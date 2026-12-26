@@ -66,7 +66,7 @@ describe('Meter', () => {
 // Output of the Task 1 commit (db22321b) for a plain Meter.
 const task1Meter: Record<'radix' | 'base', string> = {
   radix: '<div data-slot="meter" data-mode="bar" class=""><div role="meter" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-valuetext="72 of 100" aria-label="Storage" data-slot="meter-track" data-mode="bar"><span data-slot="meter-cell" data-state="filled" style="inline-size:72%"></span></div></div>',
-  base: '<div data-slot="meter" data-mode="bar" class=""><div aria-valuemax="100" aria-valuemin="0" aria-valuenow="72" aria-valuetext="72 of 100" role="meter" aria-label="Storage" data-slot="meter-track" data-mode="bar"><span data-slot="meter-cell" data-state="filled" style="inline-size:72%"></span><span role="presentation" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0;padding:0;width:1px;height:1px;margin:0;position:fixed;top:0;left:0">x</span></div></div>',
+  base: '<div data-slot="meter" data-mode="bar" class=""><div aria-valuemax="100" aria-valuemin="0" aria-valuenow="72" aria-valuetext="72 of 100" role="meter" aria-label="Storage" data-slot="meter-track" data-mode="bar"><span data-slot="meter-cell" data-state="filled" style="inline-size:72%"></span><span role="presentation" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0;padding:0;width:1px;height:1px;margin:0;position:fixed;top:-1px;left:0">x</span></div></div>',
 }
 const ringCss = (family: string) => readFileSync(new URL(`../src/styles/meter/${family}.css`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')
   .match(/\/\* 0\.7\.6 variants \*\/([^]*?)\/\* end 0\.7\.6 variants \*\//)?.[1] ?? ''
