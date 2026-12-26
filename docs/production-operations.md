@@ -132,15 +132,16 @@ Add a row each quarter for the off-GitHub copy of an encrypted backup too (stamp
 
 The Vercel Neon integration creates a Neon branch `preview/<git branch>` for each git branch that gets a preview deployment and never deletes it. Neon Free allows 10 branches per project; when the limit is reached, preview deployments fail at "Create database branch for deployment".
 
-`.github/workflows/cleanup-neon-preview.yml` runs `scripts/cleanup-neon-preview.sh` on three triggers and deletes through the Neon API, retrying transient errors:
+`.github/workflows/cleanup-neon-preview.yml` runs `scripts/cleanup-neon-preview.sh` on two triggers and deletes through the Neon API, retrying transient errors:
 
-- **A pull request closes** (`pull_request_target: closed`, merged or not): deletes `preview/<head branch>`. It uses `pull_request_target` because a plain `pull_request` run triggered by Dependabot gets no repository secrets, which is how previews leaked before (three Dependabot closes on 2026-11-17 failed with `NEON_API_KEY is not set`). It stays safe because the job checks out only the base branch's script, never the pull request's code, and passes the branch name through the environment.
-- **A branch is deleted** (`delete`): the same deletion, for branches that never had a pull request.
+- **A branch is deleted** (`delete`): deletes `preview/<git branch>`. GitHub deletes the head branch when a pull request merges, and Dependabot deletes its own when it closes one. These runs have the repository secrets, including for Dependabot. A pull request closed without deleting its branch keeps its preview branch until the git branch is deleted.
 - **A daily sweep** (04:41 UTC, or Run workflow with the branch field empty): deletes every `preview/*` Neon branch whose git branch does not exist and has no open pull request, which catches an API timeout (as on 2026-11-09) or any miss. The live list is every git branch plus every open pull request's head branch. Run it once with "Sweep only; list what would be deleted" ticked to see what it would do.
 
 The script refuses names outside `preview/`, default or protected branches and unexpected git branch names, refuses a sweep whose live list is empty or lacks `main`, keeps branches younger than 24 hours, and does nothing when the branch is absent. Run it manually (Actions → Clean up Neon preview branches → Run workflow) with a git branch name to remove a specific leftover. GitHub deletes merged head branches automatically.
 
-It needs the repository secret `NEON_API_KEY`: a project-scoped API key for `<neon-project>`, created in the Neon console under the organization's API keys. Keep `main` and any branch you created by hand out of the `preview/` prefix.
+It needs the repository secret `NEON_API_KEY`: a project-scoped API key for `<neon-project>`, created in the Neon console under the organization's API keys. The workflow has no `pull_request_target` trigger: since 2 December 2026 GitHub [blocks that event by default](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2) in public repositories.
+
+Keep `main` and any branch you created by hand out of the `preview/` prefix.
 
 ## Who can do what, and what only the owner can do
 
