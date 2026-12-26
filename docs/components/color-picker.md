@@ -83,7 +83,7 @@ The recipe editor sets `format`, `paired`, `contrast`, `swatches` (0 to 8) and `
 
 A recipe is rejected when its value, or its dark value when paired, is not an accepted colour, or when its label is blank. An unpaired recipe ignores its dark value, so the editor can switch the pair off and back on. Compilation emits `components/ui/color-picker.tsx`, `components/ui/color-picker.css` and `examples/color-picker.tsx`.
 
-Runtime dependencies are React 19.3.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The Radix edition adds @radix-ui/react-popover 1.3.1 and @radix-ui/react-slider 1.6.1.
+Runtime dependencies are React 19.3.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The Radix edition adds @radix-ui/react-popover 1.4.0 and @radix-ui/react-slider 1.7.0.
 
 ## Base UI edition
 

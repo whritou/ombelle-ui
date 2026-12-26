@@ -11,7 +11,7 @@ import { snapshotTree } from '../helpers/tree.js'
 const roots: string[] = []
 const id = 'checkbox' as const
 const dependencies = [
-  { name: '@radix-ui/react-checkbox', version: '1.4.1' },
+  { name: '@radix-ui/react-checkbox', version: '1.4.5' },
   { name: 'lucide-react', version: '1.55.0' },
 ]
 

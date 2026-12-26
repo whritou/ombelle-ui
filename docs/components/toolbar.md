@@ -46,7 +46,7 @@ export function ViewOptions() {
 
 ## Recipe
 
-The recipe editor sets `overflow`, `toggles` (`none`, `single` or `multiple`) and the label and up to eight items. Compilation emits `components/ui/toolbar.tsx`, `components/ui/toolbar.css` and `examples/toolbar.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-toolbar 1.2.1, @radix-ui/react-dropdown-menu 2.2.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The menu repeats each family's Dropdown Menu styles under its own slots; it does not install the Dropdown Menu component.
+The recipe editor sets `overflow`, `toggles` (`none`, `single` or `multiple`) and the label and up to eight items. Compilation emits `components/ui/toolbar.tsx`, `components/ui/toolbar.css` and `examples/toolbar.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-toolbar 1.2.5, @radix-ui/react-dropdown-menu 2.3.0, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The menu repeats each family's Dropdown Menu styles under its own slots; it does not install the Dropdown Menu component.
 
 ## Base UI edition
 

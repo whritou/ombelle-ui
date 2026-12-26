@@ -47,7 +47,7 @@ export function SiteHeader() {
 
 ## Recipe
 
-The recipe sets `indicator`, `viewport`, the label and up to five items, each a link or a panel of up to six links. Compilation emits `components/ui/navigation-menu.tsx`, `components/ui/navigation-menu.css` and `examples/navigation-menu.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-navigation-menu 1.4.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. Triggers repeat the family's Toolbar button styles and the panel its Dropdown Menu styles, under their own slots.
+The recipe sets `indicator`, `viewport`, the label and up to five items, each a link or a panel of up to six links. Compilation emits `components/ui/navigation-menu.tsx`, `components/ui/navigation-menu.css` and `examples/navigation-menu.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-navigation-menu 1.4.5, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. Triggers repeat the family's Toolbar button styles and the panel its Dropdown Menu styles, under their own slots.
 
 ## Base UI edition
 

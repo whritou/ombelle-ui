@@ -58,7 +58,7 @@ describe('catalog contract', () => {
     ])
     expect(tooltip.dependencies).toEqual([
       { name: 'react', version: '19.3.1' },
-      { name: '@radix-ui/react-tooltip', version: '1.4.1' },
+      { name: '@radix-ui/react-tooltip', version: '1.5.0' },
       { name: 'clsx', version: '2.1.1' },
       { name: 'tailwind-merge', version: '3.7.0' },
     ])
@@ -180,7 +180,7 @@ describe('catalog contract', () => {
     ])
     expect(tabs.dependencies).toEqual([
       { name: 'react', version: '19.3.1' },
-      { name: '@radix-ui/react-tabs', version: '1.2.1' },
+      { name: '@radix-ui/react-tabs', version: '1.2.5' },
       { name: 'clsx', version: '2.1.1' },
       { name: 'tailwind-merge', version: '3.7.0' },
     ])
@@ -214,7 +214,7 @@ describe('catalog contract', () => {
     expect(control.slots).toEqual(['switch', 'switch-thumb'])
     expect(control.dependencies).toEqual([
       { name: 'react', version: '19.3.1' },
-      { name: '@radix-ui/react-switch', version: '1.4.1' },
+      { name: '@radix-ui/react-switch', version: '1.4.5' },
       { name: 'clsx', version: '2.1.1' },
       { name: 'tailwind-merge', version: '3.7.0' },
     ])
@@ -249,7 +249,7 @@ describe('catalog contract', () => {
     expect(checkbox.slots).toEqual(['checkbox', 'checkbox-indicator', 'checkbox-option', 'checkbox-option-title', 'checkbox-option-description', 'checkbox-group', 'checkbox-group-parent', 'checkbox-group-parent-title', 'checkbox-group-count'])
     expect(checkbox.dependencies).toEqual([
       { name: 'react', version: '19.3.1' },
-      { name: '@radix-ui/react-checkbox', version: '1.4.1' },
+      { name: '@radix-ui/react-checkbox', version: '1.4.5' },
       { name: 'clsx', version: '2.1.1' },
       { name: 'tailwind-merge', version: '3.7.0' },
       { name: 'lucide-react', version: '1.55.0' },

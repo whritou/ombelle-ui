@@ -27,7 +27,7 @@ describe('Data Table', () => {
       slots: ['data-table', 'data-table-container', 'data-table-table', 'data-table-caption', 'data-table-header', 'data-table-body', 'data-table-row', 'data-table-head', 'data-table-cell',
         'data-table-sort', 'data-table-toolbar', 'data-table-filter', 'data-table-button', 'data-table-menu', 'data-table-menu-label', 'data-table-menu-item', 'data-table-menu-indicator',
         'data-table-count', 'data-table-pagination', 'data-table-selection', 'data-table-status', 'data-table-row-actions'],
-      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-dropdown-menu', version: '2.2.1' }, { name: '@radix-ui/react-popover', version: '1.3.1' },
+      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-dropdown-menu', version: '2.3.0' }, { name: '@radix-ui/react-popover', version: '1.4.0' },
         { name: '@tanstack/react-table', version: '9.3.1' }, { name: 'clsx', version: '2.1.1' }, { name: 'tailwind-merge', version: '3.7.0' }, { name: 'lucide-react', version: '1.55.0' }],
       selectors: ["[data-slot='data-table-container']", "[data-slot='data-table-head']", "[data-slot='data-table-cell']", "[data-slot='data-table-menu']", "[data-slot='data-table-pagination']"],
       glass: 'stable' })

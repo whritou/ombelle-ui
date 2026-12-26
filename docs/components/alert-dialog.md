@@ -70,7 +70,7 @@ These need CLI **0.7.5** or later, including in component recipes. Leaving a pro
 
 Both action and cancel close the alert dialog and default to non-submit buttons. The application owns the confirmed operation. For an asynchronous operation, prevent the click's default close behavior, manage `open`, and close after success; keep cancellation available and announce errors in the application.
 
-The Radix edition uses `@radix-ui/react-alert-dialog` 1.2.1, including its native `Cancel`, `Action`, `Content` and focus behavior. Compose another component with `asChild`, for example `<AlertDialogTrigger asChild><Button>Discard draft</Button></AlertDialogTrigger>`. Native `onOpenAutoFocus` remains available for explicit focus customization.
+The Radix edition uses `@radix-ui/react-alert-dialog` 1.2.5, including its native `Cancel`, `Action`, `Content` and focus behavior. Compose another component with `asChild`, for example `<AlertDialogTrigger asChild><Button>Discard draft</Button></AlertDialogTrigger>`. Native `onOpenAutoFocus` remains available for explicit focus customization.
 
 The Base UI edition uses `AlertDialog` from `@base-ui/react/alert-dialog` 1.9.0. Both action and cancel use its native `Close`. The content's default `initialFocus` finds its enabled `AlertDialogCancel` even when another control appears earlier. Native `initialFocus` and `finalFocus` remain available for explicit customization. Compose with `render`, for example `<AlertDialogTrigger render={<Button />}>Discard draft</AlertDialogTrigger>`. The default Popup and Backdrop render bridges add `data-state="open" | "closed"`; custom `render` replaces the Popup bridge.
 

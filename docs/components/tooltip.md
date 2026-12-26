@@ -73,7 +73,7 @@ The content uses semantic popover colors for both modes, readable text, logical 
 
 Compilation emits components/ui/tooltip.tsx, components/ui/tooltip.css and examples/tooltip.tsx plus shared utility/theme files. Keep the colocated CSS import. The example has a visibly labelled button and descriptive text with an optional arrow. Installer dry-run, file ownership, alias rewriting and conflict safeguards apply; --yes accepts a safe plan.
 
-Runtime dependencies are exactly React 19.3.1, @radix-ui/react-tooltip 1.4.1 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0. Generated Tooltip dependencies include only its own primitive and shared utilities. Focused checks cover catalog contracts and deterministic compiler artifacts. Shared preview and generated consumer matrix evidence belongs to the final M2 verification task. Human NVDA and VoiceOver review remains pending.
+Runtime dependencies are exactly React 19.3.1, @radix-ui/react-tooltip 1.5.0 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0. Generated Tooltip dependencies include only its own primitive and shared utilities. Focused checks cover catalog contracts and deterministic compiler artifacts. Shared preview and generated consumer matrix evidence belongs to the final M2 verification task. Human NVDA and VoiceOver review remains pending.
 
 ## Base UI edition
 

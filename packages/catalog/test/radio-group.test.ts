@@ -31,7 +31,7 @@ describe('Radio Group catalog contract', () => {
       ],
       dependencies: [
         { name: 'react', version: '19.3.1' },
-        { name: '@radix-ui/react-radio-group', version: '1.5.1' },
+        { name: '@radix-ui/react-radio-group', version: '1.5.5' },
         { name: 'clsx', version: '2.1.1' },
         { name: 'tailwind-merge', version: '3.7.0' },
       ],

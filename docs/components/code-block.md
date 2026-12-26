@@ -155,7 +155,7 @@ In forced colours the surface uses `Canvas` and `CanvasText` with a visible bord
 
 ## Recipe
 
-The recipe editor sets `mode` (`file` or `command`), `language` and `lineNumbers`, and the content `title`, `code` (up to 4000 characters) and `args`. A `command` recipe without `args` and a `file` recipe without `code` are rejected. Compilation emits `components/ui/code-block.tsx`, `components/ui/code-block.css` and `examples/code-block.tsx`. Runtime dependencies are React 19.3.1, clsx 2.1.1 and tailwind-merge 3.7.0, plus @radix-ui/react-tabs 1.2.1 in the Radix edition.
+The recipe editor sets `mode` (`file` or `command`), `language` and `lineNumbers`, and the content `title`, `code` (up to 4000 characters) and `args`. A `command` recipe without `args` and a `file` recipe without `code` are rejected. Compilation emits `components/ui/code-block.tsx`, `components/ui/code-block.css` and `examples/code-block.tsx`. Runtime dependencies are React 19.3.1, clsx 2.1.1 and tailwind-merge 3.7.0, plus @radix-ui/react-tabs 1.2.5 in the Radix edition.
 
 ## Base UI edition
 

@@ -13,7 +13,7 @@ pnpm exec node packages/cli/dist/main.js add toast --cwd APP --yes
 
 ## Radix edition
 
-The Radix edition uses `@radix-ui/react-toast` 1.3.1. `Toast` forwards native `open`, `defaultOpen`, `onOpenChange`, `duration`, `type`, swipe handlers, DOM props and refs. `ToastProvider` defaults to rightward swipe dismissal, and each toast's duration follows its content (see Variants and timing). Set `duration={Infinity}` for notifications that require explicit dismissal. Radix defaults to foreground announcement priority; use `type="background"` for passive updates.
+The Radix edition uses `@radix-ui/react-toast` 1.3.5. `Toast` forwards native `open`, `defaultOpen`, `onOpenChange`, `duration`, `type`, swipe handlers, DOM props and refs. `ToastProvider` defaults to rightward swipe dismissal, and each toast's duration follows its content (see Variants and timing). Set `duration={Infinity}` for notifications that require explicit dismissal. Radix defaults to foreground announcement priority; use `type="background"` for passive updates.
 
 ```tsx
 import * as React from 'react'

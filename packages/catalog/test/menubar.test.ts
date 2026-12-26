@@ -22,7 +22,7 @@ describe('Menubar', () => {
     expectComponentContract('menubar', { client: true,
       parts: ['Menubar', 'MenubarMenu', 'MenubarTrigger', 'MenubarContent', 'MenubarItem', 'MenubarCheckboxItem', 'MenubarRadioGroup', 'MenubarRadioItem', 'MenubarLabel', 'MenubarSeparator', 'MenubarShortcut', 'MenubarSub', 'MenubarSubTrigger', 'MenubarSubContent', 'MenubarGroup'],
       slots,
-      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-menubar', version: '1.2.1' },
+      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-menubar', version: '1.3.0' },
         { name: 'clsx', version: '2.1.1' }, { name: 'tailwind-merge', version: '3.7.0' }, { name: 'lucide-react', version: '1.55.0' }],
       selectors: ["[data-slot='menubar']", "[data-slot='menubar-trigger']", "[data-slot='menubar-content']", "[data-slot='menubar-item']", "[data-slot='menubar-shortcut']"],
       glass: 'stable' })

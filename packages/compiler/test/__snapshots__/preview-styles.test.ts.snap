@@ -1,31 +1,31 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`compile output is unchanged > flat 1`] = `"9f21c1dc9bfda56b3a421a209e9010990e4d012e31e9048d878813ac57497f42"`;
+exports[`compile output is unchanged > flat 1`] = `"eeabe88ff7c3ed752381e540883467cac3414fa6fb2af73369b07d23235ded7a"`;
 
-exports[`compile output is unchanged > flat dark primary 1`] = `"3c5e327cfee748ffddeef3511079ad9b2068dc7ff95b1968441ba55f6d88c337"`;
+exports[`compile output is unchanged > flat dark primary 1`] = `"edada9d741e889ca5115230d5d54a99e82fba8016550e4e1e05d762772877515"`;
 
-exports[`compile output is unchanged > flat display font, no mono 1`] = `"75953e742bc15eaf74327dc49d66954ed04cc6b35c00e3cb28590305833578aa"`;
+exports[`compile output is unchanged > flat display font, no mono 1`] = `"4d0acf43de3f86afd91d90d3611a0ae595f4d9fe3ef66ba03a2b51aad4159863"`;
 
-exports[`compile output is unchanged > flat prefixed button and card 1`] = `"a2e95e1212b11b782b025be15313d738a2e36c6c9b1e2c2ed352a6830d5fdcfc"`;
+exports[`compile output is unchanged > flat prefixed button and card 1`] = `"f0c5411044fff0b6f20a56ac2dcd4c372a4e8b5cba6209eef586276b445ef03d"`;
 
-exports[`compile output is unchanged > flat radius 0 1`] = `"cb9e53c540da8b4b97c260708347dd78f772eaab597fbae87c1588e7520563dd"`;
+exports[`compile output is unchanged > flat radius 0 1`] = `"7aa84121f48c9ef0b22b5b4761ad4e776185d8544dd98c555b3e7abebdee4e28"`;
 
-exports[`compile output is unchanged > liquid-glass 1`] = `"acdad88ab6965fedf0fb835efe9bb7becfb8bc81b446c8129ca35d32af95148b"`;
+exports[`compile output is unchanged > liquid-glass 1`] = `"e537506711282d7161251c02ca7ee5700b892af26954a6079d643e952eefa63f"`;
 
-exports[`compile output is unchanged > liquid-glass material on 1`] = `"09d3034524dfa1a2122238890b97afd58711070685fa06f976453d2415921261"`;
+exports[`compile output is unchanged > liquid-glass material on 1`] = `"fa4e28d48faa0beeb344f4cc1263fec96d6af3703b3398029f22404a4a794476"`;
 
-exports[`compile output is unchanged > liquid-glass prefixed dialog 1`] = `"747cb02c5aa644290a27267950eba06cbaa5667009f307f3c319a78b12b2f463"`;
+exports[`compile output is unchanged > liquid-glass prefixed dialog 1`] = `"40126fc80a59d9016f96395091eed06ab40d8ce64d79c2a438263ec1af7b7515"`;
 
-exports[`compile output is unchanged > minimalist 1`] = `"0568eeccd10fa4252e541dd0549a1c73712979ce9013722ede6033598f20752e"`;
+exports[`compile output is unchanged > minimalist 1`] = `"54fcf814f6b14c7e0b5e2bfd72b13d294389695fffa74fbb091301081d16ec0f"`;
 
-exports[`compile output is unchanged > neo-brutalism 1`] = `"c9684f4de7947ff04e951e2935133263e6f45f172b68ada52e287ecd5bfe273b"`;
+exports[`compile output is unchanged > neo-brutalism 1`] = `"6fbafb736e4562f9686695485fac804493815251afeb3c306ab510328da86084"`;
 
-exports[`compile output is unchanged > ombelle 1`] = `"13fd2a22416794f39617d1c2db91543fe4485c5ebb2ee49714d93c6c21f4ff1d"`;
+exports[`compile output is unchanged > ombelle 1`] = `"1edbb78977cfac7b688f2e991adb3e429c142d20dfe89fa378fa93a66b0ebbbf"`;
 
-exports[`compile output is unchanged > organic 1`] = `"56eb8b6ecc4a0165b0581c22d1d2e2b046d8594a42398c3229762e340751fbc5"`;
+exports[`compile output is unchanged > organic 1`] = `"74eb37c7b3e101e70d3a749885391ae32f58290719c9ff5875ff66f22cc6fe27"`;
 
 exports[`compile output is unchanged > organic base edition 1`] = `"4b20b5f0d0c049f8de1a5aaa6f8b3ff68ad7c12a114f73d0477bfcf0a943e3f4"`;
 
-exports[`compile output is unchanged > papier 1`] = `"ce5ae9c5ee7b3d91074d6430c67ae30ddffedb896635085e3369966af99bf42a"`;
+exports[`compile output is unchanged > papier 1`] = `"cc3bc4150da529383933b103c98238c1775c708b21fe5777fcfcf7404bfc29dd"`;
 
-exports[`compile output is unchanged > retro-futurism 1`] = `"36cd86b281464ead03848acc552f79455f5460bf0bd8ef758a596919611c7d80"`;
+exports[`compile output is unchanged > retro-futurism 1`] = `"7496a2e0f9fc51eacb4b7f88b54029be87cc47d8e8f59eca55051c150b177557"`;

@@ -73,7 +73,7 @@ it.each([
   [
     'dialog',
     [
-      '@radix-ui/react-dialog@1.3.1',
+      '@radix-ui/react-dialog@1.3.5',
       'clsx@2.1.1',
       'tailwind-merge@3.7.0',
       'lucide-react@1.55.0',

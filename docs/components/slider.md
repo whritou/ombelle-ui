@@ -74,7 +74,7 @@ import { Slider, SliderValue } from '@/components/ui/slider'
 
 The recipe editor sets `mode` (`single` or `range`), `min`, `max`, `step`, `ticks`, the single `value`, the `rangeStart` and `rangeEnd`, the label and the two thumb labels. A value outside the range, a range whose start passes its end, or a maximum not above the minimum is rejected.
 
-Compilation emits `components/ui/slider.tsx`, `components/ui/slider.css` and `examples/slider.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-slider 1.6.1 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0. The Base UI edition uses @base-ui/react 1.9.0 instead of the Radix package.
+Compilation emits `components/ui/slider.tsx`, `components/ui/slider.css` and `examples/slider.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-slider 1.7.0 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0. The Base UI edition uses @base-ui/react 1.9.0 instead of the Radix package.
 
 ## Base UI edition
 

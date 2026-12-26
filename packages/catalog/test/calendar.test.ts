@@ -18,7 +18,7 @@ const day = (html: string, iso: string) => new RegExp(`<td[^>]*data-day="${iso}"
 describe('Calendar', () => {
   it('provides Calendar and DatePicker with react-day-picker, and the Radix popover in the Radix edition only', () => {
     expectComponentContract('calendar', { client: true, parts: ['Calendar', 'DatePicker'], slots,
-      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-popover', version: '1.3.1' }, { name: 'date-fns', version: '4.4.0' },
+      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-popover', version: '1.4.0' }, { name: 'date-fns', version: '4.4.0' },
         { name: '@date-fns/tz', version: '1.5.0' }, { name: 'clsx', version: '2.1.1' }, { name: 'tailwind-merge', version: '3.7.0' },
         { name: 'react-day-picker', version: '10.0.2' }, { name: 'lucide-react', version: '1.55.0' }],
       selectors: ["[data-slot='calendar']", "[data-slot='calendar-day']", "[data-slot='calendar-day-button']", "[data-slot='date-picker-trigger']"], glass: 'stable' })
