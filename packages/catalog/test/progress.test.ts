@@ -12,7 +12,7 @@ describe('Progress catalog contract', () => {
       slots: ['progress', 'progress-indicator', 'progress-ring', 'progress-ring-track', 'progress-ring-indicator', 'progress-ring-value'],
       dependencies: [
         { name: 'react', version: '19.3.1' },
-        { name: '@radix-ui/react-progress', version: '1.2.1' },
+        { name: '@radix-ui/react-progress', version: '1.2.4' },
         { name: 'clsx', version: '2.1.1' },
         { name: 'tailwind-merge', version: '3.7.0' },
       ],

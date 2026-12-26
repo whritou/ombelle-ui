@@ -63,7 +63,7 @@ Enter, Space and ArrowDown open the menu; arrows move the highlight, skipping di
 
 Highlighted rows and open submenu triggers use `Highlight` in forced colors, and checked indicators fill with `Highlight`. Disabled items use `GrayText`. Rows are at least 34px tall.
 
-Compilation emits `components/ui/dropdown-menu.tsx`, `components/ui/dropdown-menu.css` and `examples/dropdown-menu.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-dropdown-menu 2.2.1 (MIT), clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0.
+Compilation emits `components/ui/dropdown-menu.tsx`, `components/ui/dropdown-menu.css` and `examples/dropdown-menu.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-dropdown-menu 2.3.0 (MIT), clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0.
 
 See [the batch 1 verification record](../evidence/next-components-batch-1.md). Consumer-matrix rows, the browser e2e suite, and human screen-reader review are pending.
 

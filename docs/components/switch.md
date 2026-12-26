@@ -60,7 +60,7 @@ The root target is 44 by 24 CSS pixels, with a 16px thumb. Consumers can enlarge
 
 Compilation emits components/ui/switch.tsx, components/ui/switch.css, and examples/switch.tsx plus shared utility/theme artifacts. Keep the colocated CSS import. The example includes a visible label and explicit thumb composition. Installer dry-run, aliases, destination paths, ownership hashes, and conflict safeguards remain in effect; --yes accepts a safe plan.
 
-Runtime dependencies are exactly React 19.3.1, @radix-ui/react-switch 1.4.1 (MIT), clsx 2.1.1, and tailwind-merge 3.7.0. There is no Ombelle runtime dependency; the primitive is scoped to Switch imports.
+Runtime dependencies are exactly React 19.3.1, @radix-ui/react-switch 1.4.5 (MIT), clsx 2.1.1, and tailwind-merge 3.7.0. There is no Ombelle runtime dependency; the primitive is scoped to Switch imports.
 
 Focused catalog/compiler checks and a local Chromium behavior probe cover this implementation. Shared preview and generated consumer matrix evidence belongs to the final M2 verification task. Human NVDA and VoiceOver review remains pending.
 

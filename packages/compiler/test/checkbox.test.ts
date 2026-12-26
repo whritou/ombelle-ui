@@ -50,7 +50,7 @@ it.each(supportedStyleFamilies)(
     ])
       expect(find('examples/checkbox.tsx')).toContain(text)
     expect(result.dependencies).toEqual([
-      { name: '@radix-ui/react-checkbox', version: '1.4.1' },
+      { name: '@radix-ui/react-checkbox', version: '1.4.5' },
       { name: 'clsx', version: '2.1.1' },
       { name: 'lucide-react', version: '1.55.0' },
       { name: 'react', version: '19.3.1' },

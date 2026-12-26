@@ -15,7 +15,7 @@ describe('Toolbar', () => {
   it('provides the parts in both editions', () => {
     expectComponentContract('toolbar', { client: true,
       parts: ['Toolbar', 'ToolbarButton', 'ToolbarLink', 'ToolbarToggleGroup', 'ToolbarToggleItem', 'ToolbarSeparator', 'ToolbarOverflow', 'ToolbarOverflowItem'], slots,
-      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-dropdown-menu', version: '2.2.1' }, { name: '@radix-ui/react-toolbar', version: '1.2.1' },
+      dependencies: [{ name: 'react', version: '19.3.1' }, { name: '@radix-ui/react-dropdown-menu', version: '2.3.0' }, { name: '@radix-ui/react-toolbar', version: '1.2.5' },
         { name: 'clsx', version: '2.1.1' }, { name: 'tailwind-merge', version: '3.7.0' }, { name: 'lucide-react', version: '1.55.0' }],
       selectors: ["[data-slot='toolbar']", "[data-slot='toolbar-button']", "[data-slot='toolbar-toggle-item']", "[data-slot='toolbar-separator']", "[data-slot='toolbar-overflow-trigger']", "[data-slot='toolbar-overflow-content']", "[data-slot='toolbar-overflow-item']"],
       glass: 'stable' })

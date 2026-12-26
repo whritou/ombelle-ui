@@ -41,7 +41,7 @@ export function Credit() {
 
 The recipe editor sets the side, the arrow, the link text, and the card's title, handle, body and initials. Compilation emits `components/ui/hover-card.tsx`, `components/ui/hover-card.css` and `examples/hover-card.tsx`.
 
-Runtime dependencies of the Radix edition are React 19.3.1, @radix-ui/react-hover-card 1.2.1 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0. The Base UI edition uses @base-ui/react 1.9.0 (Preview Card) and does not install the Radix package.
+Runtime dependencies of the Radix edition are React 19.3.1, @radix-ui/react-hover-card 1.3.0 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0. The Base UI edition uses @base-ui/react 1.9.0 (Preview Card) and does not install the Radix package.
 
 ## Editions
 

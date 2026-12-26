@@ -84,7 +84,7 @@ Each family follows its UI kit and the "next 10 components" sheet:
 
 Offset shadows use `var(--shadow-color, var(--border))`, so dark ombelle and neo brutalism presets cast their rose and pink shadows. The trigger uses the catalog control height (`--control-height`); options are at least 36px tall. Focus rings follow each family. Forced colors use `Field`, `Highlight` and `GrayText`, and remove shadows. Reduced motion removes the open animation and chevron turn.
 
-Compilation emits `components/ui/select.tsx`, `components/ui/select.css` and `examples/select.tsx` plus the shared utility and theme files. Adding Select does not change existing artifacts. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-select 2.4.1 (MIT), clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0.
+Compilation emits `components/ui/select.tsx`, `components/ui/select.css` and `examples/select.tsx` plus the shared utility and theme files. Adding Select does not change existing artifacts. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-select 2.5.0 (MIT), clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0.
 
 Catalog, compiler and preview checks cover this slice; see [the batch 1 verification record](../evidence/next-components-batch-1.md). Consumer-matrix rows, the browser e2e suite, and human NVDA and VoiceOver review are pending.
 

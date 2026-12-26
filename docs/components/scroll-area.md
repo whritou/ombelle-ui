@@ -64,7 +64,7 @@ A missing file is planned as a new file, so the lock record needs no manual edit
 
 ## Recipe
 
-The recipe editor sets `orientation` (`vertical`, `horizontal` or `both`), `height` (120 to 480), the label and 4 to 40 items. Compilation emits `components/ui/scroll-area.tsx`, `components/ui/scroll-area.css` and `examples/scroll-area.tsx`. Runtime dependencies are React 19.3.1, clsx 2.1.1 and tailwind-merge 3.7.0, plus @radix-ui/react-scroll-area 1.4.0 in the Radix edition.
+The recipe editor sets `orientation` (`vertical`, `horizontal` or `both`), `height` (120 to 480), the label and 4 to 40 items. Compilation emits `components/ui/scroll-area.tsx`, `components/ui/scroll-area.css` and `examples/scroll-area.tsx`. Runtime dependencies are React 19.3.1, clsx 2.1.1 and tailwind-merge 3.7.0, plus @radix-ui/react-scroll-area 1.4.4 in the Radix edition.
 
 ## Base UI edition
 

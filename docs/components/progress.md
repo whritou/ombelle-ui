@@ -84,7 +84,7 @@ import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress
 
 The indeterminate segment sweeps along the track. Its duration is ten times the preset's motion duration, so reduced-motion presets and the OS reduced-motion setting hold it still at the start. Width changes animate the same way. In forced colors the track uses `Canvas` with a `CanvasText` border and the fill uses `Highlight`.
 
-Compilation emits `components/ui/progress.tsx`, `components/ui/progress.css` and `examples/progress.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-progress 1.2.1 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
+Compilation emits `components/ui/progress.tsx`, `components/ui/progress.css` and `examples/progress.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-progress 1.2.4 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
 
 See [the batch 4 verification record](../evidence/next-components-batch-4.md).
 

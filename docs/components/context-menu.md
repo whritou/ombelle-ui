@@ -60,7 +60,7 @@ export function LayerActions() {
 
 The recipe editor sets the zone text and up to ten items, each an item, a submenu, a separator or a destructive item, with an optional shortcut. A menu cannot start or end with a separator. Compilation emits `components/ui/context-menu.tsx`, `components/ui/context-menu.css` and `examples/context-menu.tsx`.
 
-Runtime dependencies of the Radix edition are React 19.3.1, @radix-ui/react-context-menu 2.4.1 (MIT), clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The Base UI edition uses @base-ui/react 1.9.0 in place of the Radix package.
+Runtime dependencies of the Radix edition are React 19.3.1, @radix-ui/react-context-menu 2.5.0 (MIT), clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The Base UI edition uses @base-ui/react 1.9.0 in place of the Radix package.
 
 ## Editions
 

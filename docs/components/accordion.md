@@ -66,7 +66,7 @@ These variants need CLI **0.7.3** or later, including in component recipes. Leav
 
 The ombelle container clips its corners, so its focus ring is drawn inside the trigger (`outline-offset: -4px`). Neo brutalism likewise draws its ring inside the trigger, and flat and minimalist keep theirs visible. Content opens with a height animation that runs only while open; reduced motion removes it. Forced colors use system colors with a `Highlight` focus ring and `GrayText` for disabled items.
 
-Compilation emits `components/ui/accordion.tsx`, `components/ui/accordion.css` and `examples/accordion.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-accordion 1.3.1 (MIT), clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0.
+Compilation emits `components/ui/accordion.tsx`, `components/ui/accordion.css` and `examples/accordion.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-accordion 1.3.5 (MIT), clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0.
 
 See [the batch 3 verification record](../evidence/next-components-batch-3.md).
 

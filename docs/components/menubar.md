@@ -43,7 +43,7 @@ export function EditorMenus() {
 
 ## Recipe
 
-The recipe sets `shortcuts`, the label and up to four menus of up to eight items. Compilation emits `components/ui/menubar.tsx`, `components/ui/menubar.css` and `examples/menubar.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-menubar 1.2.1, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The bar repeats the family's Toolbar styles and the menus its Dropdown Menu styles, under their own slots.
+The recipe sets `shortcuts`, the label and up to four menus of up to eight items. Compilation emits `components/ui/menubar.tsx`, `components/ui/menubar.css` and `examples/menubar.tsx`. Runtime dependencies are React 19.3.1, @radix-ui/react-menubar 1.3.0, clsx 2.1.1, tailwind-merge 3.7.0 and lucide-react 1.55.0. The bar repeats the family's Toolbar styles and the menus its Dropdown Menu styles, under their own slots.
 
 ## Base UI edition
 

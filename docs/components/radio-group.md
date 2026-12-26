@@ -73,7 +73,7 @@ Tab moves into the group at the checked radio. Arrow keys move and select, skipp
 
 Option rows are styled through `:has()` on the checked or disabled radio. Radios smaller than 24px carry a transparent `::before` that extends the hit target to 24px. Focus rings follow each family. Forced colors use `Highlight` for the checked ring and dot and `GrayText` for disabled radios.
 
-Compilation emits `components/ui/radio-group.tsx`, `components/ui/radio-group.css` and `examples/radio-group.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-radio-group 1.5.1 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
+Compilation emits `components/ui/radio-group.tsx`, `components/ui/radio-group.css` and `examples/radio-group.tsx`. Runtime dependencies are exactly React 19.3.1, @radix-ui/react-radio-group 1.5.5 (MIT), clsx 2.1.1 and tailwind-merge 3.7.0.
 
 See [the batch 1 verification record](../evidence/next-components-batch-1.md). Consumer-matrix rows, the browser e2e suite, and human screen-reader review are pending.
 
