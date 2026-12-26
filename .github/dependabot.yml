@@ -1,7 +1,12 @@
 version: 2
+# Directories must not overlap between entries of the same ecosystem. A group with
+# several directories opens one pull request for all of them.
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    # "/" covers .github/workflows only; composite actions need their own path.
+    directories:
+      - /
+      - /.github/actions/setup-foundation
     schedule:
       interval: weekly
     commit-message:
@@ -9,6 +14,9 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  # The pnpm workspace. Every update rewrites pnpm-lock.yaml, so each kind of update
+  # gets one group instead of one pull request per package.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -17,5 +25,73 @@ updates:
     commit-message:
       prefix: chore(deps)
     groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
       minor-and-patch:
         update-types: [minor, patch]
+      major:
+        update-types: [major]
+
+  # Test fixtures: security updates only (limit 0 turns version updates off). Their
+  # versions are pinned on purpose, see fixtures/README.md. Projects that share a
+  # manifest are listed together so that one pull request moves all of them.
+  - package-ecosystem: npm
+    directories:
+      - /fixtures/vite
+      - /fixtures/fonts/vite
+      - /fixtures/npm/vite
+      - /fixtures/yarn/classic-vite
+      - /fixtures/yarn/pnp-vite
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      vite-fixtures-security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories:
+      - /fixtures/next
+      - /fixtures/fonts/next
+      - /fixtures/npm/next
+      - /fixtures/yarn/modern-next
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      next-fixtures-security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories:
+      - /fixtures/npm/minimal-next
+      - /fixtures/npm/minimal-vite
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      minimal-fixtures-security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories:
+      - /fixtures/shadcn/next
+      - /fixtures/shadcn/next-base
+      - /fixtures/shadcn/vite
+      - /fixtures/shadcn/vite-base
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      shadcn-fixtures-security:
+        applies-to: security-updates
+        patterns: ["*"]
