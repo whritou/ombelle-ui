@@ -9,7 +9,7 @@ import { runNative } from '../tests/helpers/bun-command.js'
 // Resolve only versions published before this cutoff so regeneration is
 // reproducible and never picks up a release that is still propagating.
 // Move it forward deliberately when the fixture dependencies change.
-const before = '2026-11-04T00:00:00.000Z'
+const before = '2026-11-12T00:00:00.000Z'
 const entry = await managerEntry('npm')
 for (const kind of ['vite', 'next'] as const) {
   const { root } = await createNpmManifestProject(kind)
