@@ -10,6 +10,18 @@ after publication: `latest` is 1.1.3 for both, the published `bin` is present, a
 `npx ombelle-ui@1.1.3 add button` print the `@ombelle-ui/cli@1.1.3 add button` command and exit 1. npm's staged
 publishing left a `0.0.0-stage` placeholder version on each name. `@ombelle/cli` stays unclaimed.
 
+The 1.1.4 release is a patch that changes the packages the Radix edition installs. The CLI installs the current patch
+and minor releases of 26 Radix packages (Dialog 1.3.5, Select 2.5.0, Slider 1.7.0 and Tooltip 1.5.0 among them); no
+component file changes and the Base UI edition is unchanged. With Radix Dialog 1.3.5, a Sheet or Dialog whose title has
+its own `id` keeps its accessible name. No command, flag, `--json` field, exit code, lock field or schema changes.
+`@ombelle-ui/cli@1.1.4` was published on 2026-12-27 from `a5bee001`, where Foundation run 52031986988 and Foundation
+extended run 52031989230 passed (its Postgres store suite did not run, for lack of test secrets), and is the `latest` tag, through `publish-cli.yml` with npm trusted publishing and a
+provenance attestation (run 52133092862). No install command on the website needs a newer installer (`installRules` is
+empty). Published first, then `pnpm version:set --published 1.1.4` (and `--check --published`) and deploy from `main`.
+The registry tarball, its integrity, a fresh registry install, a production dry-run `init` and a real `init` and
+`add sheet` in a Vite project were verified after publication. The `ombelle` and `ombelle-ui` pointer packages stay at
+1.1.3 on npm. See [release evidence](evidence/npm-1.1.4-2026-12-27.md).
+
 The 1.1.3 release is a patch that changes the CLI only; no installed source changes. The CLI finds pnpm through
 corepack on Windows (it reads corepack's `pnpm.cmd` shims, and with no pnpm launcher on PATH runs pnpm through corepack
 when `packageManager` pins `pnpm@<version>`), bare `ps_…@1` and `rc_…@1` codes resolve at `https://ombelle-ui.com`
